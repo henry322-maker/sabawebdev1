@@ -1,0 +1,2682 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CTRL+Glow: Edukasi Skincare Remaja</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'soft-pink': '#fce7f3',
+                        'cream': '#fef7ed',
+                        'soft-blue': '#dbeafe',
+                        'medium-pink': '#f9a8d4',
+                        'medium-blue': '#93c5fd',
+                        'deep-pink': '#ec4899',
+                        'deep-blue': '#3b82f6'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .hero-zoom-out {
+            animation: zoomOut 3s ease-out;
+        }
+        
+        @keyframes zoomOut {
+            0% {
+                transform: scale(1.5);
+                opacity: 0.5;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #fce7f3 0%, #fef7ed 50%, #dbeafe 100%);
+        }
+        
+        .floating {
+            animation: floating 4s ease-in-out infinite;
+        }
+        
+        .floating-delayed {
+            animation: floating 4s ease-in-out infinite;
+            animation-delay: -2s;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(3deg); }
+        }
+        
+        .skincare-person {
+            animation: skincareMotion 5s ease-in-out infinite;
+            font-size: 5rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .skincare-person:hover {
+            transform: scale(1.1);
+        }
+        
+        @keyframes skincareMotion {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            25% { transform: translateY(-15px) scale(1.05); }
+            50% { transform: translateY(-8px) scale(0.98); }
+            75% { transform: translateY(-12px) scale(1.02); }
+        }
+
+        .ctrl-glow {
+            background: linear-gradient(45deg, #ec4899, #3b82f6, #10b981);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 3s ease-in-out infinite;
+            background-size: 300% 300%;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* Scroll-triggered animations */
+        .scroll-element {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .scroll-element.fade-out {
+            opacity: 0;
+            transform: translateY(-50px);
+        }
+
+        .scroll-element.slide-left {
+            transform: translateX(-100px);
+            opacity: 0.3;
+        }
+
+        .scroll-element.slide-right {
+            transform: translateX(100px);
+            opacity: 0.3;
+        }
+
+        .scroll-element.scale-down {
+            transform: scale(0.8);
+            opacity: 0.4;
+        }
+
+        /* Navigation scroll effects */
+        .nav-hidden {
+            transform: translateY(-100%);
+            transition: transform 0.3s ease;
+        }
+
+        .nav-visible {
+            transform: translateY(0);
+            transition: transform 0.3s ease;
+        }
+
+        /* Card hover effects */
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        /* Reveal animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(60px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-60px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal-left.revealed {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(60px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal-right.revealed {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal-scale.revealed {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Pulse glow effect */
+        .pulse-glow {
+            animation: pulseGlow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 20px rgba(236, 72, 153, 0.4); }
+            100% { box-shadow: 0 0 40px rgba(236, 72, 153, 0.8); }
+        }
+
+        /* Typewriter effect */
+        .typewriter {
+            overflow: hidden;
+            border-right: 3px solid #ec4899;
+            white-space: nowrap;
+            animation: typing 4s steps(50, end), blink-caret 0.75s step-end infinite;
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: #ec4899; }
+        }
+
+        /* Skincare routine animation */
+        .skincare-routine {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .person-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        .skincare-product {
+            position: absolute;
+            font-size: 2rem;
+            animation: productFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes productFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(8deg); }
+        }
+
+        /* Progress bar animation */
+        .progress-bar {
+            background: linear-gradient(90deg, #ec4899, #3b82f6, #10b981);
+            background-size: 300% 100%;
+            animation: progressFlow 2s ease-in-out infinite;
+        }
+
+        @keyframes progressFlow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* Quiz option hover */
+        .quiz-option {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .quiz-option:hover {
+            transform: translateX(15px) scale(1.02);
+            background: linear-gradient(135deg, #fce7f3, #dbeafe);
+            border-color: #ec4899;
+        }
+
+        /* Ripple effect */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.6);
+            transform: scale(0);
+            animation: ripple 0.6s linear;
+            pointer-events: none;
+        }
+        
+        @keyframes ripple {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* Bounce in animation */
+        .bounce-in {
+            animation: bounceIn 1.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.1); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Slide animations */
+        .slide-in-left {
+            animation: slideInLeft 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes slideInLeft {
+            0% { transform: translateX(-100px); opacity: 0; }
+            100% { transform: translateX(0); opacity: 1; }
+        }
+
+        .slide-in-right {
+            animation: slideInRight 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes slideInRight {
+            0% { transform: translateX(100px); opacity: 0; }
+            100% { transform: translateX(0); opacity: 1; }
+        }
+
+        /* Floating elements that hide on scroll */
+        .floating-element {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .floating-element.hidden-scroll {
+            opacity: 0;
+            transform: translateY(-100px) scale(0.3);
+        }
+
+        /* Stagger animation delays */
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+        .stagger-4 { animation-delay: 0.4s; }
+        .stagger-5 { animation-delay: 0.5s; }
+        .stagger-6 { animation-delay: 0.6s; }
+
+        /* Smooth transitions for all interactive elements */
+        * {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        /* Beautiful Scenic Background Patterns */
+        .animated-bg-1 {
+            background: linear-gradient(135deg, #fce7f3 0%, #fef7ed 30%, #dbeafe 70%, #e0f2fe 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .animated-bg-1::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                url("data:image/svg+xml,%3Csvg width='400' height='300' viewBox='0 0 400 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23e0f2fe;stop-opacity:0.3'/%3E%3Cstop offset='100%25' style='stop-color:%23fce7f3;stop-opacity:0.2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='300' fill='url(%23sky)'/%3E%3Cpath d='M0,200 Q100,180 200,190 T400,200 L400,300 L0,300 Z' fill='%23dcfce7' opacity='0.4'/%3E%3Cpath d='M0,220 Q150,200 300,210 T400,220 L400,300 L0,300 Z' fill='%23fef7ed' opacity='0.3'/%3E%3Ccircle cx='350' cy='50' r='25' fill='%23fbbf24' opacity='0.6'/%3E%3Cpath d='M50,180 Q60,170 70,180 T90,180' stroke='%2310b981' stroke-width='3' fill='none' opacity='0.5'/%3E%3Cpath d='M150,190 Q160,180 170,190 T190,190' stroke='%2310b981' stroke-width='3' fill='none' opacity='0.5'/%3E%3Cpath d='M250,185 Q260,175 270,185 T290,185' stroke='%2310b981' stroke-width='3' fill='none' opacity='0.5'/%3E%3Ctext x='80' y='160' font-size='16' fill='%23ec4899' opacity='0.4'%3E🌸%3C/text%3E%3Ctext x='200' y='170' font-size='14' fill='%233b82f6' opacity='0.4'%3E🦋%3C/text%3E%3Ctext x='320' y='165' font-size='15' fill='%2310b981' opacity='0.4'%3E🌿%3C/text%3E%3C/svg%3E");
+            background-size: 400px 300px;
+            animation: scenicFloat1 20s ease-in-out infinite;
+        }
+
+        @keyframes scenicFloat1 {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-10px) scale(1.02); }
+        }
+
+        .animated-bg-2 {
+            background: linear-gradient(45deg, #fce7f3 0%, #dbeafe 25%, #fef7ed 50%, #dcfce7 75%, #fce7f3 100%);
+            background-size: 400% 400%;
+            animation: gradientWave 15s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .animated-bg-2::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                url("data:image/svg+xml,%3Csvg width='500' height='400' viewBox='0 0 500 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3CradialGradient id='sunset' cx='50%25' cy='30%25' r='50%25'%3E%3Cstop offset='0%25' style='stop-color:%23fbbf24;stop-opacity:0.3'/%3E%3Cstop offset='100%25' style='stop-color:%23ec4899;stop-opacity:0.1'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='500' height='400' fill='url(%23sunset)'/%3E%3Cpath d='M0,250 Q125,230 250,240 T500,250 L500,400 L0,400 Z' fill='%23dcfce7' opacity='0.3'/%3E%3Cpath d='M0,280 Q100,260 200,270 T400,280 Q450,275 500,280 L500,400 L0,400 Z' fill='%23fef7ed' opacity='0.4'/%3E%3Cellipse cx='100' cy='220' rx='15' ry='25' fill='%2310b981' opacity='0.3'/%3E%3Cellipse cx='200' cy='230' rx='12' ry='20' fill='%2310b981' opacity='0.3'/%3E%3Cellipse cx='350' cy='225' rx='18' ry='30' fill='%2310b981' opacity='0.3'/%3E%3Ctext x='150' y='200' font-size='18' fill='%23ec4899' opacity='0.3'%3E🌺%3C/text%3E%3Ctext x='300' y='210' font-size='16' fill='%233b82f6' opacity='0.3'%3E✨%3C/text%3E%3Ctext x='400' y='205' font-size='17' fill='%2310b981' opacity='0.3'%3E🌸%3C/text%3E%3C/svg%3E");
+            background-size: 500px 400px;
+            animation: scenicFloat2 25s ease-in-out infinite;
+        }
+
+        @keyframes gradientWave {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes scenicFloat2 {
+            0%, 100% { transform: translateX(0px) translateY(0px); }
+            50% { transform: translateX(-20px) translateY(-15px); }
+        }
+
+        .animated-bg-3 {
+            background: radial-gradient(ellipse at center, #fce7f3 0%, #fef7ed 30%, #dbeafe 60%, #dcfce7 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .animated-bg-3::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                url("data:image/svg+xml,%3Csvg width='600' height='400' viewBox='0 0 600 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3ClinearGradient id='mountain' x1='0%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23dbeafe;stop-opacity:0.4'/%3E%3Cstop offset='100%25' style='stop-color:%23dcfce7;stop-opacity:0.3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0,300 L100,200 L200,250 L300,180 L400,220 L500,160 L600,200 L600,400 L0,400 Z' fill='url(%23mountain)'/%3E%3Cpath d='M0,320 L150,280 L300,300 L450,270 L600,290 L600,400 L0,400 Z' fill='%23fef7ed' opacity='0.4'/%3E%3Ccircle cx='500' cy='80' r='30' fill='%23fbbf24' opacity='0.5'/%3E%3Cpath d='M50,280 Q70,270 90,280 Q110,290 130,280' stroke='%2310b981' stroke-width='2' fill='none' opacity='0.4'/%3E%3Cpath d='M200,290 Q220,280 240,290 Q260,300 280,290' stroke='%2310b981' stroke-width='2' fill='none' opacity='0.4'/%3E%3Ctext x='100' y='260' font-size='20' fill='%23ec4899' opacity='0.3'%3E🏔️%3C/text%3E%3Ctext x='300' y='270' font-size='18' fill='%233b82f6' opacity='0.3'%3E🌤️%3C/text%3E%3Ctext x='450' y='250' font-size='19' fill='%2310b981' opacity='0.3'%3E🌲%3C/text%3E%3C/svg%3E");
+            background-size: 600px 400px;
+            animation: scenicFloat3 30s ease-in-out infinite;
+        }
+
+        @keyframes scenicFloat3 {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.05) rotate(1deg); }
+        }
+
+        .animated-bg-4 {
+            background: linear-gradient(270deg, #fce7f3 0%, #dbeafe 25%, #fef7ed 50%, #dcfce7 75%, #e0f2fe 100%);
+            background-size: 500% 500%;
+            animation: gradientFlow 18s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .animated-bg-4::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                url("data:image/svg+xml,%3Csvg width='700' height='300' viewBox='0 0 700 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3ClinearGradient id='ocean' x1='0%25' y1='0%25' x2='100%25' y2='0%25'%3E%3Cstop offset='0%25' style='stop-color:%23dbeafe;stop-opacity:0.4'/%3E%3Cstop offset='50%25' style='stop-color:%23e0f2fe;stop-opacity:0.3'/%3E%3Cstop offset='100%25' style='stop-color:%23dbeafe;stop-opacity:0.4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='700' height='300' fill='url(%23ocean)'/%3E%3Cpath d='M0,200 Q175,180 350,190 T700,200 L700,300 L0,300 Z' fill='%23dcfce7' opacity='0.3'/%3E%3Cpath d='M0,220 Q100,210 200,215 Q300,220 400,215 Q500,210 600,215 Q650,217 700,220 L700,300 L0,300 Z' fill='%23fef7ed' opacity='0.4'/%3E%3Cpath d='M0,240 Q150,235 300,240 Q450,245 600,240 Q650,238 700,240 L700,300 L0,300 Z' fill='%23fce7f3' opacity='0.2'/%3E%3Ccircle cx='600' cy='60' r='35' fill='%23fbbf24' opacity='0.4'/%3E%3Cpath d='M100,190 Q120,185 140,190 Q160,195 180,190' stroke='%2310b981' stroke-width='2' fill='none' opacity='0.4'/%3E%3Cpath d='M300,195 Q320,190 340,195 Q360,200 380,195' stroke='%2310b981' stroke-width='2' fill='none' opacity='0.4'/%3E%3Cpath d='M500,185 Q520,180 540,185 Q560,190 580,185' stroke='%2310b981' stroke-width='2' fill='none' opacity='0.4'/%3E%3Ctext x='150' y='170' font-size='22' fill='%23ec4899' opacity='0.3'%3E🏖️%3C/text%3E%3Ctext x='350' y='175' font-size='20' fill='%233b82f6' opacity='0.3'%3E🌊%3C/text%3E%3Ctext x='550' y='165' font-size='21' fill='%2310b981' opacity='0.3'%3E🐚%3C/text%3E%3C/svg%3E");
+            background-size: 700px 300px;
+            animation: scenicFloat4 22s ease-in-out infinite;
+        }
+
+        .animated-bg-4::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(45deg, transparent 40%, rgba(255, 255, 255, 0.1) 50%, transparent 60%);
+            animation: shimmer 4s ease-in-out infinite;
+        }
+
+        @keyframes gradientFlow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes scenicFloat4 {
+            0%, 100% { transform: translateX(0px) translateY(0px); }
+            25% { transform: translateX(-15px) translateY(-8px); }
+            50% { transform: translateX(0px) translateY(-15px); }
+            75% { transform: translateX(15px) translateY(-8px); }
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .animated-bg-5 {
+            background: linear-gradient(135deg, rgba(252, 231, 243, 0.7), rgba(254, 247, 237, 0.7), rgba(219, 234, 254, 0.7), rgba(220, 252, 231, 0.7));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .animated-bg-5::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                url("data:image/svg+xml,%3Csvg width='800' height='500' viewBox='0 0 800 500' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3CradialGradient id='garden' cx='50%25' cy='40%25' r='60%25'%3E%3Cstop offset='0%25' style='stop-color:%23fbbf24;stop-opacity:0.2'/%3E%3Cstop offset='100%25' style='stop-color:%23dcfce7;stop-opacity:0.3'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='800' height='500' fill='url(%23garden)'/%3E%3Cpath d='M0,350 Q200,330 400,340 T800,350 L800,500 L0,500 Z' fill='%23dcfce7' opacity='0.4'/%3E%3Cpath d='M0,380 Q150,360 300,370 Q450,380 600,370 Q700,365 800,370 L800,500 L0,500 Z' fill='%23fef7ed' opacity='0.3'/%3E%3Ccircle cx='150' cy='320' r='8' fill='%23ec4899' opacity='0.4'/%3E%3Ccircle cx='300' cy='330' r='6' fill='%233b82f6' opacity='0.4'/%3E%3Ccircle cx='450' cy='325' r='7' fill='%2310b981' opacity='0.4'/%3E%3Ccircle cx='600' cy='335' r='9' fill='%23f59e0b' opacity='0.4'/%3E%3Cpath d='M100,340 Q120,330 140,340 Q160,350 180,340' stroke='%2310b981' stroke-width='3' fill='none' opacity='0.3'/%3E%3Cpath d='M250,350 Q270,340 290,350 Q310,360 330,350' stroke='%2310b981' stroke-width='3' fill='none' opacity='0.3'/%3E%3Cpath d='M400,345 Q420,335 440,345 Q460,355 480,345' stroke='%2310b981' stroke-width='3' fill='none' opacity='0.3'/%3E%3Cpath d='M550,355 Q570,345 590,355 Q610,365 630,355' stroke='%2310b981' stroke-width='3' fill='none' opacity='0.3'/%3E%3Ctext x='200' y='300' font-size='24' fill='%23ec4899' opacity='0.3'%3E🌺%3C/text%3E%3Ctext x='400' y='310' font-size='22' fill='%233b82f6' opacity='0.3'%3E🦋%3C/text%3E%3Ctext x='600' y='305' font-size='23' fill='%2310b981' opacity='0.3'%3E🌻%3C/text%3E%3C/svg%3E");
+            background-size: 800px 500px;
+            animation: scenicFloat5 35s ease-in-out infinite;
+        }
+
+        @keyframes scenicFloat5 {
+            0%, 100% { 
+                background-size: 800px 500px; 
+                transform: scale(1);
+            }
+            50% { 
+                background-size: 850px 550px; 
+                transform: scale(1.02);
+            }
+        }
+
+        /* Additional floating cartoon elements */
+        .cartoon-float-1 {
+            position: absolute;
+            font-size: 3rem;
+            opacity: 0.15;
+            animation: cartoonFloat1 12s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .cartoon-float-2 {
+            position: absolute;
+            font-size: 2.5rem;
+            opacity: 0.12;
+            animation: cartoonFloat2 15s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .cartoon-float-3 {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.1;
+            animation: cartoonFloat3 18s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes cartoonFloat1 {
+            0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
+            25% { transform: translateY(-30px) rotate(5deg) scale(1.1); }
+            50% { transform: translateY(-15px) rotate(-3deg) scale(0.9); }
+            75% { transform: translateY(-25px) rotate(8deg) scale(1.05); }
+        }
+
+        @keyframes cartoonFloat2 {
+            0%, 100% { transform: translateX(0px) translateY(0px) rotate(0deg); }
+            33% { transform: translateX(-20px) translateY(-20px) rotate(-10deg); }
+            66% { transform: translateX(15px) translateY(-10px) rotate(8deg); }
+        }
+
+        @keyframes cartoonFloat3 {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.2) rotate(180deg); }
+        }
+
+        /* Product Button Styles */
+        .product-btn {
+            background: linear-gradient(135deg, #ec4899, #f97316, #3b82f6);
+            background-size: 200% 200%;
+            animation: gradientShift 3s ease-in-out infinite;
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 12px 24px;
+            border-radius: 25px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(236, 72, 153, 0.3);
+        }
+
+        .product-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(236, 72, 153, 0.4);
+        }
+
+        .product-btn:active {
+            transform: translateY(-1px) scale(1.02);
+        }
+
+        .product-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .product-btn:hover::before {
+            left: 100%;
+        }
+
+        .buy-btn {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .buy-btn:hover {
+            background: linear-gradient(135deg, #059669, #047857);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+        }
+
+        .buy-btn::after {
+            content: '🛒';
+            margin-left: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .buy-btn:hover::after {
+            transform: scale(1.2);
+        }
+
+        .wishlist-btn {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .wishlist-btn:hover {
+            background: linear-gradient(135deg, #d97706, #b45309);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4);
+        }
+
+        .wishlist-btn::after {
+            content: '💖';
+            margin-left: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .wishlist-btn:hover::after {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(45deg, #ec4899, #3b82f6);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(45deg, #db2777, #2563eb);
+        }
+    </style>
+</head>
+<body class="bg-cream min-h-screen overflow-x-hidden">
+    <!-- Navigation -->
+    <nav id="navbar" class="bg-white/95 backdrop-blur-md shadow-lg fixed top-0 w-full z-50 nav-visible">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <h1 class="text-2xl font-bold ctrl-glow bounce-in">⌨️ CTRL+Glow</h1>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-6">
+                        <a href="#home" class="text-gray-700 hover:text-deep-pink px-3 py-2 rounded-md text-sm font-medium transition-all hover:scale-110" data-lang="nav-home">Beranda</a>
+                        <a href="#education" class="text-gray-700 hover:text-deep-pink px-3 py-2 rounded-md text-sm font-medium transition-all hover:scale-110" data-lang="nav-education">Edukasi</a>
+                        <a href="#products" class="text-gray-700 hover:text-deep-pink px-3 py-2 rounded-md text-sm font-medium transition-all hover:scale-110" data-lang="nav-products">Produk</a>
+                        <a href="#tips" class="text-gray-700 hover:text-deep-pink px-3 py-2 rounded-md text-sm font-medium transition-all hover:scale-110" data-lang="nav-tips">Tips</a>
+                        <a href="#blog" class="text-gray-700 hover:text-deep-pink px-3 py-2 rounded-md text-sm font-medium transition-all hover:scale-110" data-lang="nav-blog">Blog</a>
+                        <a href="#quiz" class="text-gray-700 hover:text-deep-pink px-3 py-2 rounded-md text-sm font-medium transition-all hover:scale-110" data-lang="nav-quiz">Kuis</a>
+                        <button onclick="showCart()" class="relative text-gray-700 hover:text-deep-pink px-3 py-2 rounded-md text-sm font-medium transition-all hover:scale-110">
+                            🛒 <span data-lang="nav-cart">Keranjang</span>
+                            <span id="cart-badge" class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center hidden">0</span>
+                        </button>
+                        <button onclick="showWishlist()" class="relative text-gray-700 hover:text-deep-pink px-3 py-2 rounded-md text-sm font-medium transition-all hover:scale-110">
+                            💖 <span data-lang="nav-wishlist">Favorit</span>
+                            <span id="wishlist-badge" class="absolute -top-1 -right-1 bg-pink-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center hidden">0</span>
+                        </button>
+                        <div class="relative">
+                            <button onclick="toggleLanguageMenu()" class="text-gray-700 hover:text-deep-pink px-3 py-2 rounded-md text-sm font-medium transition-all hover:scale-110 flex items-center">
+                                🌐 <span id="current-lang">ID</span> ▼
+                            </button>
+                            <div id="language-menu" class="hidden absolute right-0 mt-2 w-32 bg-white rounded-lg shadow-lg border border-gray-200 z-50">
+                                <button onclick="changeLanguage('id')" class="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-t-lg">🇮🇩 Indonesia</button>
+                                <button onclick="changeLanguage('en')" class="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-b-lg">🇺🇸 English</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-gray-700 hover:text-deep-pink transition-all hover:scale-110">
+                        <svg id="menu-icon" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                        <svg id="close-icon" class="h-6 w-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="md:hidden hidden bg-white/95 backdrop-blur-md border-t border-gray-200">
+                <div class="px-4 py-6 space-y-4">
+                    <a href="#home" class="block text-gray-700 hover:text-deep-pink px-3 py-3 rounded-lg text-lg font-medium transition-all hover:bg-soft-pink mobile-menu-link" data-lang="nav-home">Beranda</a>
+                    <a href="#education" class="block text-gray-700 hover:text-deep-pink px-3 py-3 rounded-lg text-lg font-medium transition-all hover:bg-soft-pink mobile-menu-link" data-lang="nav-education">Edukasi</a>
+                    <a href="#products" class="block text-gray-700 hover:text-deep-pink px-3 py-3 rounded-lg text-lg font-medium transition-all hover:bg-soft-pink mobile-menu-link" data-lang="nav-products">Produk</a>
+                    <a href="#tips" class="block text-gray-700 hover:text-deep-pink px-3 py-3 rounded-lg text-lg font-medium transition-all hover:bg-soft-pink mobile-menu-link" data-lang="nav-tips">Tips</a>
+                    <a href="#blog" class="block text-gray-700 hover:text-deep-pink px-3 py-3 rounded-lg text-lg font-medium transition-all hover:bg-soft-pink mobile-menu-link" data-lang="nav-blog">Blog</a>
+                    <a href="#quiz" class="block text-gray-700 hover:text-deep-pink px-3 py-3 rounded-lg text-lg font-medium transition-all hover:bg-soft-pink mobile-menu-link" data-lang="nav-quiz">Kuis</a>
+                    <div class="pt-4 border-t border-gray-200">
+                        <p class="text-sm text-gray-600 mb-2" data-lang="language">Bahasa:</p>
+                        <div class="flex gap-2">
+                            <button onclick="changeLanguage('id')" class="bg-soft-pink text-gray-700 px-3 py-2 rounded-lg text-sm font-medium hover:bg-medium-pink transition-all">🇮🇩 ID</button>
+                            <button onclick="changeLanguage('en')" class="bg-soft-blue text-gray-700 px-3 py-2 rounded-lg text-sm font-medium hover:bg-medium-blue transition-all">🇺🇸 EN</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Zoom Out Animation -->
+    <section id="home" class="gradient-bg py-24 hero-zoom-out overflow-hidden mt-16 scroll-element">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center relative">
+                <!-- Floating Skincare Elements -->
+                <div class="absolute inset-0 pointer-events-none">
+                    <div class="floating floating-element absolute top-10 left-10 text-5xl">🧴</div>
+                    <div class="floating-delayed floating-element absolute top-20 right-20 text-5xl">💧</div>
+                    <div class="floating floating-element absolute bottom-20 left-20 text-4xl">🌸</div>
+                    <div class="floating-delayed floating-element absolute bottom-10 right-10 text-5xl">🧼</div>
+                    <div class="floating floating-element absolute top-32 left-1/4 text-4xl">🌿</div>
+                    <div class="floating-delayed floating-element absolute bottom-32 right-1/4 text-5xl">💆‍♀️</div>
+                </div>
+                
+                <!-- People Doing Skincare Routine -->
+                <div class="mb-12 relative z-10">
+                    <div class="flex justify-center items-center gap-12 mb-6">
+                        <!-- Person 1: Cleansing -->
+                        <div class="person-container stagger-1">
+                            <div class="text-6xl bounce-in" style="animation-delay: 0.2s;">👩‍🦰</div>
+                            <div class="text-3xl absolute -top-6 -left-6" style="animation: productFloat 3s ease-in-out infinite;">🧽</div>
+                            <p class="text-sm font-medium text-gray-700 mt-3">Cleansing</p>
+                        </div>
+                        
+                        <!-- Person 2: Toning -->
+                        <div class="person-container stagger-2">
+                            <div class="text-6xl bounce-in" style="animation-delay: 0.4s;">🧑‍🦱</div>
+                            <div class="text-3xl absolute -top-6 -right-6" style="animation: productFloat 3s ease-in-out infinite; animation-delay: 0.5s;">💧</div>
+                            <p class="text-sm font-medium text-gray-700 mt-3">Toning</p>
+                        </div>
+                        
+                        <!-- Person 3: Moisturizing -->
+                        <div class="person-container stagger-3">
+                            <div class="text-6xl bounce-in" style="animation-delay: 0.6s;">👩‍🦳</div>
+                            <div class="text-3xl absolute -top-6 -left-4" style="animation: productFloat 3s ease-in-out infinite; animation-delay: 1s;">🧴</div>
+                            <p class="text-sm font-medium text-gray-700 mt-3">Moisturizing</p>
+                        </div>
+                        
+                        <!-- Person 4: Sun Protection -->
+                        <div class="person-container stagger-4">
+                            <div class="text-6xl bounce-in" style="animation-delay: 0.8s;">🧑‍🦰</div>
+                            <div class="text-3xl absolute -top-6 -right-4" style="animation: productFloat 3s ease-in-out infinite; animation-delay: 1.2s;">☀️</div>
+                            <p class="text-sm font-medium text-gray-700 mt-3">Sun Protection</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Skincare Steps Flow -->
+                    <div class="text-4xl mb-6 slide-in-left">
+                        <span class="inline-block mx-3 hover:scale-125 transition-transform cursor-pointer">🧽</span>
+                        <span class="inline-block mx-2 text-deep-pink">→</span>
+                        <span class="inline-block mx-3 hover:scale-125 transition-transform cursor-pointer">💧</span>
+                        <span class="inline-block mx-2 text-deep-blue">→</span>
+                        <span class="inline-block mx-3 hover:scale-125 transition-transform cursor-pointer">🧴</span>
+                        <span class="inline-block mx-2 text-green-500">→</span>
+                        <span class="inline-block mx-3 hover:scale-125 transition-transform cursor-pointer">☀️</span>
+                    </div>
+                </div>
+                
+                <!-- Main Title -->
+                <h2 class="text-6xl font-bold text-gray-800 mb-8 relative z-10 slide-in-right">
+                    <span class="ctrl-glow">CTRL+Glow:</span><br>
+                    <span class="text-gray-700" data-lang="hero-title">Edukasi Skincare Remaja</span>
+                </h2>
+                
+                <!-- Call to Action -->
+                <p class="text-4xl text-gray-700 mb-8 max-w-4xl mx-auto font-medium relative z-10" data-lang="hero-subtitle">
+                    Yuk, kenali kulitmu sebelum pilih skincare! 💕
+                </p>
+                
+                <p class="text-xl text-gray-600 mb-12 max-w-3xl mx-auto relative z-10 reveal stagger-5" data-lang="hero-description">
+                    Platform edukasi skincare modern untuk remaja Indonesia. Pelajari cara merawat kulit dengan aman, tepat, dan sesuai budget dengan pendekatan yang fun dan mudah dipahami!
+                </p>
+                
+                <!-- Action Buttons -->
+                <div class="relative z-10 reveal-scale stagger-6">
+                    <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+                        <button onclick="scrollToSection('education')" class="bg-deep-pink hover:bg-pink-600 text-white font-semibold py-4 px-10 rounded-full text-lg transition-all shadow-lg transform hover:scale-110 pulse-glow" data-lang="btn-start-learning">
+                            Mulai Belajar 📚
+                        </button>
+                        <button onclick="scrollToSection('quiz')" class="bg-deep-blue hover:bg-blue-600 text-white font-semibold py-4 px-10 rounded-full text-lg transition-all shadow-lg transform hover:scale-110 pulse-glow" data-lang="btn-skin-test">
+                            Tes Jenis Kulit 🔍
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Edukasi Skincare Dasar -->
+    <section id="education" class="py-24 animated-bg-1 scroll-element">
+        <!-- Floating cartoon elements -->
+        <div class="cartoon-float-1" style="top: 10%; left: 5%;">🧴</div>
+        <div class="cartoon-float-2" style="top: 20%; right: 8%;">💧</div>
+        <div class="cartoon-float-3" style="bottom: 15%; left: 10%;">🌸</div>
+        <div class="cartoon-float-1" style="bottom: 25%; right: 15%;">✨</div>
+        <div class="cartoon-float-2" style="top: 60%; left: 3%;">🧼</div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-20">
+                <h3 class="text-5xl font-bold text-gray-800 mb-6 reveal" data-lang="education-title">📚 Edukasi Skincare Dasar</h3>
+                <p class="text-gray-600 text-xl reveal" data-lang="education-subtitle">Pelajari dasar-dasar skincare yang aman untuk remaja</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <div class="bg-soft-pink rounded-3xl p-10 card-hover reveal-left stagger-1">
+                    <div class="text-7xl mb-6 bounce-in">🔍</div>
+                    <h4 class="text-2xl font-semibold text-gray-800 mb-6" data-lang="skin-types-title">Kenali Jenis Kulit</h4>
+                    <ul class="text-gray-600 space-y-3">
+                        <li class="hover:text-deep-pink transition-colors cursor-pointer transform hover:translateX-2" data-lang="skin-oily">• <strong>Berminyak:</strong> Produksi sebum berlebih, pori besar</li>
+                        <li class="hover:text-deep-pink transition-colors cursor-pointer transform hover:translateX-2" data-lang="skin-dry">• <strong>Kering:</strong> Kurang kelembaban, terasa kencang</li>
+                        <li class="hover:text-deep-pink transition-colors cursor-pointer transform hover:translateX-2" data-lang="skin-combination">• <strong>Kombinasi:</strong> Berminyak di T-zone, normal di pipi</li>
+                        <li class="hover:text-deep-pink transition-colors cursor-pointer transform hover:translateX-2" data-lang="skin-sensitive">• <strong>Sensitif:</strong> Mudah iritasi & kemerahan</li>
+                        <li class="hover:text-deep-pink transition-colors cursor-pointer transform hover:translateX-2" data-lang="skin-normal">• <strong>Normal:</strong> Seimbang & tidak bermasalah</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-soft-blue rounded-3xl p-10 card-hover reveal stagger-2">
+                    <div class="text-7xl mb-6 bounce-in">🧼</div>
+                    <h4 class="text-2xl font-semibold text-gray-800 mb-6" data-lang="basic-steps-title">Basic Skincare Steps</h4>
+                    <div class="space-y-4">
+                        <div class="flex items-center hover:scale-105 transition-transform cursor-pointer">
+                            <span class="text-3xl mr-4">1️⃣</span>
+                            <span class="text-gray-600 font-medium" data-lang="step-cleanse">Cuci muka (pagi & malam)</span>
+                        </div>
+                        <div class="flex items-center hover:scale-105 transition-transform cursor-pointer">
+                            <span class="text-3xl mr-4">2️⃣</span>
+                            <span class="text-gray-600 font-medium" data-lang="step-moisturize">Moisturizer (setelah cuci muka)</span>
+                        </div>
+                        <div class="flex items-center hover:scale-105 transition-transform cursor-pointer">
+                            <span class="text-3xl mr-4">3️⃣</span>
+                            <span class="text-gray-600 font-medium" data-lang="step-sunscreen">Sunscreen (setiap pagi)</span>
+                        </div>
+                        <p class="text-sm text-gray-500 mt-4 italic bg-gray-50 p-3 rounded-lg" data-lang="consistency-note">*Konsistensi lebih penting dari banyaknya produk!</p>
+                    </div>
+                </div>
+                
+                <div class="bg-cream rounded-3xl p-10 card-hover reveal-right stagger-3">
+                    <div class="text-7xl mb-6 bounce-in">❌</div>
+                    <h4 class="text-2xl font-semibold text-gray-800 mb-6" data-lang="myths-facts-title">Mitos vs Fakta</h4>
+                    <div class="space-y-4">
+                        <div class="bg-red-50 p-4 rounded-xl hover:bg-red-100 transition-colors cursor-pointer transform hover:scale-105">
+                            <p class="font-semibold text-red-700" data-lang="myth-label">❌ Mitos:</p>
+                            <p class="text-gray-600" data-lang="myth-1">"Jerawat karena kulit kotor"</p>
+                        </div>
+                        <div class="bg-green-50 p-4 rounded-xl hover:bg-green-100 transition-colors cursor-pointer transform hover:scale-105">
+                            <p class="font-semibold text-green-700" data-lang="fact-label">✅ Fakta:</p>
+                            <p class="text-gray-600" data-lang="fact-1">"Jerawat karena hormon & genetik"</p>
+                        </div>
+                        <div class="bg-red-50 p-4 rounded-xl hover:bg-red-100 transition-colors cursor-pointer transform hover:scale-105">
+                            <p class="font-semibold text-red-700" data-lang="myth-label">❌ Mitos:</p>
+                            <p class="text-gray-600" data-lang="myth-2">"Makin mahal = makin bagus"</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-soft-pink rounded-3xl p-10 card-hover reveal-left stagger-4">
+                    <div class="text-7xl mb-6 bounce-in">✅</div>
+                    <h4 class="text-2xl font-semibold text-gray-800 mb-6" data-lang="safe-ingredients-title">Bahan Aman Remaja</h4>
+                    <ul class="text-gray-600 space-y-3">
+                        <li class="hover:text-deep-pink transition-colors cursor-pointer transform hover:translateX-2" data-lang="ingredient-niacinamide">• <strong>Niacinamide:</strong> Kontrol minyak & pori</li>
+                        <li class="hover:text-deep-pink transition-colors cursor-pointer transform hover:translateX-2" data-lang="ingredient-hyaluronic">• <strong>Hyaluronic Acid:</strong> Hidrasi intensif</li>
+                        <li class="hover:text-deep-pink transition-colors cursor-pointer transform hover:translateX-2" data-lang="ingredient-aloe">• <strong>Aloe Vera:</strong> Menenangkan kulit</li>
+                        <li class="hover:text-deep-pink transition-colors cursor-pointer transform hover:translateX-2" data-lang="ingredient-ceramide">• <strong>Ceramide:</strong> Perkuat skin barrier</li>
+                        <li class="hover:text-deep-pink transition-colors cursor-pointer transform hover:translateX-2" data-lang="ingredient-salicylic">• <strong>Salicylic Acid:</strong> BHA ringan anti jerawat</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-soft-blue rounded-3xl p-10 card-hover reveal stagger-5">
+                    <div class="text-7xl mb-6 bounce-in">⚠️</div>
+                    <h4 class="text-2xl font-semibold text-gray-800 mb-6" data-lang="avoid-ingredients-title">Bahan yang Dihindari</h4>
+                    <ul class="text-gray-600 space-y-3">
+                        <li class="hover:text-red-600 transition-colors cursor-pointer transform hover:translateX-2" data-lang="avoid-retinol">• <strong>Retinol dosis tinggi:</strong> Terlalu keras untuk remaja</li>
+                        <li class="hover:text-red-600 transition-colors cursor-pointer transform hover:translateX-2" data-lang="avoid-peeling">• <strong>Peeling keras:</strong> Bisa iritasi & over-exfoliate</li>
+                        <li class="hover:text-red-600 transition-colors cursor-pointer transform hover:translateX-2" data-lang="avoid-mercury">• <strong>Merkuri:</strong> Berbahaya & ilegal</li>
+                        <li class="hover:text-red-600 transition-colors cursor-pointer transform hover:translateX-2" data-lang="avoid-hydroquinone">• <strong>Hidroquinon berlebihan:</strong> Efek samping jangka panjang</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-cream rounded-3xl p-10 card-hover reveal-right stagger-6">
+                    <div class="text-7xl mb-6 bounce-in">🌱</div>
+                    <h4 class="text-2xl font-semibold text-gray-800 mb-6" data-lang="healthy-lifestyle-title">Gaya Hidup Sehat</h4>
+                    <ul class="text-gray-600 space-y-3">
+                        <li class="hover:text-green-600 transition-colors cursor-pointer transform hover:translateX-2" data-lang="lifestyle-sleep">• Tidur 7-8 jam setiap malam</li>
+                        <li class="hover:text-green-600 transition-colors cursor-pointer transform hover:translateX-2" data-lang="lifestyle-water">• Minum air putih 8 gelas/hari</li>
+                        <li class="hover:text-green-600 transition-colors cursor-pointer transform hover:translateX-2" data-lang="lifestyle-nutrition">• Konsumsi buah & sayur segar</li>
+                        <li class="hover:text-green-600 transition-colors cursor-pointer transform hover:translateX-2" data-lang="lifestyle-exercise">• Olahraga teratur 3x seminggu</li>
+                        <li class="hover:text-green-600 transition-colors cursor-pointer transform hover:translateX-2" data-lang="lifestyle-stress">• Kelola stress dengan baik</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rekomendasi Produk -->
+    <section id="products" class="py-24 animated-bg-2 scroll-element">
+        <!-- Floating cartoon elements -->
+        <div class="cartoon-float-2" style="top: 8%; left: 12%;">🛒</div>
+        <div class="cartoon-float-1" style="top: 15%; right: 5%;">💖</div>
+        <div class="cartoon-float-3" style="bottom: 20%; left: 8%;">🌟</div>
+        <div class="cartoon-float-2" style="bottom: 10%; right: 12%;">🎀</div>
+        <div class="cartoon-float-1" style="top: 50%; left: 2%;">💕</div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-20">
+                <h3 class="text-5xl font-bold text-gray-800 mb-6 reveal" data-lang="products-title">🌟 Rekomendasi Produk</h3>
+                <p class="text-gray-600 text-xl reveal" data-lang="products-subtitle">Produk affordable & aman untuk remaja dengan review lengkap</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-white rounded-3xl p-8 card-hover reveal-left stagger-1">
+                    <div class="text-6xl mb-6 text-center bounce-in">🧴</div>
+                    <h4 class="text-xl font-semibold text-gray-800 mb-6 text-center" data-lang="product-facewash-title">Face Wash</h4>
+                    <div class="space-y-5">
+                        <div class="bg-gray-50 p-5 rounded-xl hover:bg-soft-pink transition-all cursor-pointer transform hover:scale-105">
+                            <p class="font-medium">Cetaphil Gentle Cleanser</p>
+                            <p class="text-sm text-gray-600 mb-2">Rp 85.000 - 125ml</p>
+                            <div class="flex items-center mb-2">
+                                <span class="text-yellow-400">⭐⭐⭐⭐⭐</span>
+                                <span class="text-xs text-gray-500 ml-2">(4.8/5)</span>
+                            </div>
+                            <p class="text-xs text-gray-600 mb-4">Lembut untuk kulit sensitif, tidak bikin kering</p>
+                            <div class="flex gap-2">
+                                <button class="buy-btn text-xs flex-1" onclick="buyProduct('Cetaphil Gentle Cleanser')">Beli</button>
+                                <button class="wishlist-btn text-xs" onclick="addToWishlist('Cetaphil Gentle Cleanser')">♡</button>
+                            </div>
+                        </div>
+                        <div class="bg-gray-50 p-5 rounded-xl hover:bg-soft-pink transition-all cursor-pointer transform hover:scale-105">
+                            <p class="font-medium">Wardah Simple Fresh Gel</p>
+                            <p class="text-sm text-gray-600 mb-2">Rp 25.000 - 100ml</p>
+                            <div class="flex items-center mb-2">
+                                <span class="text-yellow-400">⭐⭐⭐⭐</span>
+                                <span class="text-xs text-gray-500 ml-2">(4.2/5)</span>
+                            </div>
+                            <p class="text-xs text-gray-600 mb-4">Cocok kulit berminyak, harga terjangkau</p>
+                            <div class="flex gap-2">
+                                <button class="buy-btn text-xs flex-1" onclick="buyProduct('Wardah Simple Fresh Gel')">Beli</button>
+                                <button class="wishlist-btn text-xs" onclick="addToWishlist('Wardah Simple Fresh Gel')">♡</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-3xl p-8 card-hover reveal stagger-2">
+                    <div class="text-6xl mb-6 text-center bounce-in">💧</div>
+                    <h4 class="text-xl font-semibold text-gray-800 mb-6 text-center" data-lang="product-moisturizer-title">Moisturizer</h4>
+                    <div class="space-y-5">
+                        <div class="bg-gray-50 p-5 rounded-xl hover:bg-soft-blue transition-all cursor-pointer transform hover:scale-105">
+                            <p class="font-medium">Emina Bright Stuff</p>
+                            <p class="text-sm text-gray-600 mb-2">Rp 18.000 - 20ml</p>
+                            <div class="flex items-center mb-2">
+                                <span class="text-yellow-400">⭐⭐⭐⭐</span>
+                                <span class="text-xs text-gray-500 ml-2">(4.3/5)</span>
+                            </div>
+                            <p class="text-xs text-gray-600 mb-4">Ringan, tidak lengket, ada SPF 15</p>
+                            <div class="flex gap-2">
+                                <button class="buy-btn text-xs flex-1" onclick="buyProduct('Emina Bright Stuff')">Beli</button>
+                                <button class="wishlist-btn text-xs" onclick="addToWishlist('Emina Bright Stuff')">♡</button>
+                            </div>
+                        </div>
+                        <div class="bg-gray-50 p-5 rounded-xl hover:bg-soft-blue transition-all cursor-pointer transform hover:scale-105">
+                            <p class="font-medium">Hada Labo Gokujyun</p>
+                            <p class="text-sm text-gray-600 mb-2">Rp 35.000 - 100ml</p>
+                            <div class="flex items-center mb-2">
+                                <span class="text-yellow-400">⭐⭐⭐⭐⭐</span>
+                                <span class="text-xs text-gray-500 ml-2">(4.7/5)</span>
+                            </div>
+                            <p class="text-xs text-gray-600 mb-4">Hyaluronic acid, super melembabkan</p>
+                            <div class="flex gap-2">
+                                <button class="buy-btn text-xs flex-1" onclick="buyProduct('Hada Labo Gokujyun')">Beli</button>
+                                <button class="wishlist-btn text-xs" onclick="addToWishlist('Hada Labo Gokujyun')">♡</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-3xl p-8 card-hover reveal stagger-3">
+                    <div class="text-6xl mb-6 text-center bounce-in">☀️</div>
+                    <h4 class="text-xl font-semibold text-gray-800 mb-6 text-center" data-lang="product-sunscreen-title">Sunscreen</h4>
+                    <div class="space-y-5">
+                        <div class="bg-gray-50 p-5 rounded-xl hover:bg-cream transition-all cursor-pointer transform hover:scale-105">
+                            <p class="font-medium">Biore Aqua Rich</p>
+                            <p class="text-sm text-gray-600 mb-2">Rp 45.000 - 50g</p>
+                            <div class="flex items-center mb-2">
+                                <span class="text-yellow-400">⭐⭐⭐⭐⭐</span>
+                                <span class="text-xs text-gray-500 ml-2">(4.9/5)</span>
+                            </div>
+                            <p class="text-xs text-gray-600 mb-4">SPF 50+, ringan, tidak white cast</p>
+                            <div class="flex gap-2">
+                                <button class="buy-btn text-xs flex-1" onclick="buyProduct('Biore Aqua Rich')">Beli</button>
+                                <button class="wishlist-btn text-xs" onclick="addToWishlist('Biore Aqua Rich')">♡</button>
+                            </div>
+                        </div>
+                        <div class="bg-gray-50 p-5 rounded-xl hover:bg-cream transition-all cursor-pointer transform hover:scale-105">
+                            <p class="font-medium">Wardah UV Shield</p>
+                            <p class="text-sm text-gray-600 mb-2">Rp 35.000 - 40ml</p>
+                            <div class="flex items-center mb-2">
+                                <span class="text-yellow-400">⭐⭐⭐⭐</span>
+                                <span class="text-xs text-gray-500 ml-2">(4.1/5)</span>
+                            </div>
+                            <p class="text-xs text-gray-600 mb-4">Brand lokal terpercaya, SPF 30</p>
+                            <div class="flex gap-2">
+                                <button class="buy-btn text-xs flex-1" onclick="buyProduct('Wardah UV Shield')">Beli</button>
+                                <button class="wishlist-btn text-xs" onclick="addToWishlist('Wardah UV Shield')">♡</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-3xl p-8 card-hover reveal-right stagger-4">
+                    <div class="text-6xl mb-6 text-center bounce-in">🎯</div>
+                    <h4 class="text-xl font-semibold text-gray-800 mb-6 text-center" data-lang="product-spot-treatment-title">Spot Treatment</h4>
+                    <div class="space-y-5">
+                        <div class="bg-gray-50 p-5 rounded-xl hover:bg-soft-pink transition-all cursor-pointer transform hover:scale-105">
+                            <p class="font-medium">The Ordinary Niacinamide</p>
+                            <p class="text-sm text-gray-600 mb-2">Rp 95.000 - 30ml</p>
+                            <div class="flex items-center mb-2">
+                                <span class="text-yellow-400">⭐⭐⭐⭐</span>
+                                <span class="text-xs text-gray-500 ml-2">(4.4/5)</span>
+                            </div>
+                            <p class="text-xs text-gray-600 mb-4">Kontrol minyak & pori, viral di TikTok</p>
+                            <div class="flex gap-2">
+                                <button class="buy-btn text-xs flex-1" onclick="buyProduct('The Ordinary Niacinamide')">Beli</button>
+                                <button class="wishlist-btn text-xs" onclick="addToWishlist('The Ordinary Niacinamide')">♡</button>
+                            </div>
+                        </div>
+                        <div class="bg-gray-50 p-5 rounded-xl hover:bg-soft-pink transition-all cursor-pointer transform hover:scale-105">
+                            <p class="font-medium">Erha Acne Care Gel</p>
+                            <p class="text-sm text-gray-600 mb-2">Rp 28.000 - 10g</p>
+                            <div class="flex items-center mb-2">
+                                <span class="text-yellow-400">⭐⭐⭐⭐</span>
+                                <span class="text-xs text-gray-500 ml-2">(4.0/5)</span>
+                            </div>
+                            <p class="text-xs text-gray-600 mb-4">Anti jerawat, brand dermatologi</p>
+                            <div class="flex gap-2">
+                                <button class="buy-btn text-xs flex-1" onclick="buyProduct('Erha Acne Care Gel')">Beli</button>
+                                <button class="wishlist-btn text-xs" onclick="addToWishlist('Erha Acne Care Gel')">♡</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tips Perawatan -->
+    <section id="tips" class="py-24 animated-bg-3 scroll-element">
+        <!-- Floating cartoon elements -->
+        <div class="cartoon-float-3" style="top: 12%; left: 7%;">🧪</div>
+        <div class="cartoon-float-1" style="top: 25%; right: 10%;">🩸</div>
+        <div class="cartoon-float-2" style="bottom: 18%; left: 15%;">🧊</div>
+        <div class="cartoon-float-3" style="bottom: 30%; right: 8%;">🎯</div>
+        <div class="cartoon-float-1" style="top: 65%; left: 5%;">🙅‍♀️</div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-20">
+                <h3 class="text-5xl font-bold text-gray-800 mb-6 reveal" data-lang="tips-title">🧴 Tips Perawatan Kulit Remaja</h3>
+                <p class="text-gray-600 text-xl reveal" data-lang="tips-subtitle">Panduan praktis untuk skincare sehari-hari yang efektif</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 mb-16">
+                <div class="bg-soft-pink rounded-3xl p-10 card-hover reveal-left">
+                    <h4 class="text-3xl font-semibold text-deep-pink mb-8" data-lang="tips-safe-try-title">🧪 Cara Aman Coba Produk Baru</h4>
+                    <div class="space-y-6">
+                        <div class="flex items-start hover:scale-105 transition-transform cursor-pointer">
+                            <span class="text-4xl mr-6">1️⃣</span>
+                            <div>
+                                <h5 class="font-semibold text-gray-800 mb-2 text-lg" data-lang="tips-patch-test-title">Patch Test Dulu</h5>
+                                <p class="text-gray-600" data-lang="tips-patch-test-desc">Oles sedikit di belakang telinga atau pergelangan tangan, tunggu 24-48 jam untuk melihat reaksi alergi</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start hover:scale-105 transition-transform cursor-pointer">
+                            <span class="text-4xl mr-6">2️⃣</span>
+                            <div>
+                                <h5 class="font-semibold text-gray-800 mb-2 text-lg" data-lang="tips-gradual-title">Mulai Bertahap</h5>
+                                <p class="text-gray-600" data-lang="tips-gradual-desc">Gunakan 2-3x seminggu dulu, baru tingkatkan frekuensi jika kulit sudah terbiasa</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start hover:scale-105 transition-transform cursor-pointer">
+                            <span class="text-4xl mr-6">3️⃣</span>
+                            <div>
+                                <h5 class="font-semibold text-gray-800 mb-2 text-lg" data-lang="tips-one-by-one-title">Satu per Satu</h5>
+                                <p class="text-gray-600" data-lang="tips-one-by-one-desc">Jangan coba beberapa produk baru bersamaan, biar tau mana yang cocok atau bikin masalah</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-soft-blue rounded-3xl p-10 card-hover reveal-right">
+                    <h4 class="text-3xl font-semibold text-deep-blue mb-8" data-lang="tips-menstruation-title">🩸 Perawatan Saat Haid</h4>
+                    <div class="space-y-6">
+                        <div class="flex items-start hover:scale-105 transition-transform cursor-pointer">
+                            <span class="text-4xl mr-6">🌙</span>
+                            <div>
+                                <h5 class="font-semibold text-gray-800 mb-2 text-lg" data-lang="tips-sensitive-title">Kulit Lebih Sensitif</h5>
+                                <p class="text-gray-600" data-lang="tips-sensitive-desc">Hindari produk dengan bahan aktif keras, fokus pada pelembab dan produk menenangkan</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start hover:scale-105 transition-transform cursor-pointer">
+                            <span class="text-4xl mr-6">💧</span>
+                            <div>
+                                <h5 class="font-semibold text-gray-800 mb-2 text-lg" data-lang="tips-hydration-title">Hidrasi Extra</h5>
+                                <p class="text-gray-600" data-lang="tips-hydration-desc">Gunakan sheet mask atau sleeping mask untuk memberikan kelembaban ekstra</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start hover:scale-105 transition-transform cursor-pointer">
+                            <span class="text-4xl mr-6">🧘</span>
+                            <div>
+                                <h5 class="font-semibold text-gray-800 mb-2 text-lg" data-lang="tips-stress-title">Kelola Stress</h5>
+                                <p class="text-gray-600" data-lang="tips-stress-desc">Meditasi, yoga, atau olahraga ringan untuk mengurangi stress yang mempengaruhi kulit</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-cream rounded-3xl p-12 card-hover mb-12 reveal">
+                <h4 class="text-3xl font-semibold text-gray-800 mb-12 text-center" data-lang="tips-acne-treatment-title">🚫 Cara Menangani Jerawat Tanpa "Dipecahin"</h4>
+                <div class="grid md:grid-cols-4 gap-8">
+                    <div class="text-center hover:scale-110 transition-transform cursor-pointer">
+                        <div class="text-6xl mb-6 bounce-in">🧊</div>
+                        <h5 class="font-semibold text-gray-800 mb-4 text-lg" data-lang="tips-ice-compress-title">Kompres Es</h5>
+                        <p class="text-gray-600" data-lang="tips-ice-compress-desc">Bungkus es batu dengan kain bersih, kompres jerawat 5-10 menit untuk kurangi peradangan</p>
+                    </div>
+                    <div class="text-center hover:scale-110 transition-transform cursor-pointer">
+                        <div class="text-6xl mb-6 bounce-in">🎯</div>
+                        <h5 class="font-semibold text-gray-800 mb-4 text-lg" data-lang="tips-spot-treatment-title">Spot Treatment</h5>
+                        <p class="text-gray-600" data-lang="tips-spot-treatment-desc">Gunakan produk khusus jerawat dengan salicylic acid atau benzoyl peroxide</p>
+                    </div>
+                    <div class="text-center hover:scale-110 transition-transform cursor-pointer">
+                        <div class="text-6xl mb-6 bounce-in">🙅‍♀️</div>
+                        <h5 class="font-semibold text-gray-800 mb-4 text-lg" data-lang="tips-dont-touch-title">Jangan Disentuh</h5>
+                        <p class="text-gray-600" data-lang="tips-dont-touch-desc">Hindari menyentuh, memencet, atau mengorek jerawat karena bisa bikin infeksi</p>
+                    </div>
+                    <div class="text-center hover:scale-110 transition-transform cursor-pointer">
+                        <div class="text-6xl mb-6 bounce-in">🩹</div>
+                        <h5 class="font-semibold text-gray-800 mb-4 text-lg" data-lang="tips-pimple-patch-title">Pimple Patch</h5>
+                        <p class="text-gray-600" data-lang="tips-pimple-patch-desc">Gunakan hydrocolloid patch untuk menyerap nanah dan melindungi dari bakteri</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-24 animated-bg-4 scroll-element">
+        <!-- Floating cartoon elements -->
+        <div class="cartoon-float-2" style="top: 15%; left: 8%;">❓</div>
+        <div class="cartoon-float-1" style="top: 30%; right: 12%;">💡</div>
+        <div class="cartoon-float-3" style="bottom: 25%; left: 10%;">🤔</div>
+        <div class="cartoon-float-2" style="bottom: 15%; right: 6%;">💭</div>
+        <div class="cartoon-float-1" style="top: 70%; left: 4%;">📝</div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-20">
+                <h3 class="text-5xl font-bold text-gray-800 mb-6 reveal" data-lang="faq-title">❓ FAQ / Tanya Jawab</h3>
+                <p class="text-gray-600 text-xl reveal" data-lang="faq-subtitle">Pertanyaan yang sering ditanyakan remaja tentang skincare</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-10">
+                <div class="bg-white rounded-3xl p-10 card-hover reveal-left stagger-1">
+                    <h4 class="text-xl font-semibold text-deep-pink mb-6" data-lang="faq-serum-question">Bolehkah remaja pakai serum?</h4>
+                    <p class="text-gray-600 mb-6" data-lang="faq-serum-answer">Boleh banget! Tapi pilih serum dengan bahan ringan seperti:</p>
+                    <ul class="text-gray-600 space-y-2">
+                        <li class="hover:text-deep-pink transition-colors cursor-pointer transform hover:translateX-2" data-lang="faq-serum-niacinamide">• Niacinamide untuk kontrol minyak</li>
+                        <li class="hover:text-deep-pink transition-colors cursor-pointer transform hover:translateX-2" data-lang="faq-serum-hyaluronic">• Hyaluronic acid untuk hidrasi</li>
+                        <li class="hover:text-deep-pink transition-colors cursor-pointer transform hover:translateX-2" data-lang="faq-serum-vitamin">• Vitamin C untuk antioksidan</li>
+                        <li class="hover:text-deep-pink transition-colors cursor-pointer transform hover:translateX-2" data-lang="faq-serum-aloe">• Aloe vera untuk menenangkan</li>
+                    </ul>
+                    <p class="text-gray-600 text-sm mt-4 italic bg-pink-50 p-3 rounded-lg" data-lang="faq-serum-warning">Hindari retinol atau AHA/BHA konsentrasi tinggi ya!</p>
+                </div>
+                
+                <div class="bg-white rounded-3xl p-10 card-hover reveal-right stagger-2">
+                    <h4 class="text-xl font-semibold text-deep-pink mb-6" data-lang="faq-sunscreen-question">Kenapa sunscreen penting walau di rumah?</h4>
+                    <p class="text-gray-600 mb-6" data-lang="faq-sunscreen-answer">Karena sinar UV bisa masuk melalui:</p>
+                    <ul class="text-gray-600 space-y-2">
+                        <li class="hover:text-deep-pink transition-colors cursor-pointer transform hover:translateX-2" data-lang="faq-sunscreen-window">• Jendela kaca (UVA tetap tembus)</li>
+                        <li class="hover:text-deep-pink transition-colors cursor-pointer transform hover:translateX-2" data-lang="faq-sunscreen-screen">• Layar gadget (blue light)</li>
+                        <li class="hover:text-deep-pink transition-colors cursor-pointer transform hover:translateX-2" data-lang="faq-sunscreen-led">• Lampu LED di rumah</li>
+                        <li class="hover:text-deep-pink transition-colors cursor-pointer transform hover:translateX-2" data-lang="faq-sunscreen-reflection">• Refleksi dari permukaan sekitar</li>
+                    </ul>
+                    <p class="text-gray-600 text-sm mt-4 italic bg-blue-50 p-3 rounded-lg" data-lang="faq-sunscreen-habit">Plus, bikin kebiasaan pakai sunscreen jadi otomatis!</p>
+                </div>
+                
+                <div class="bg-white rounded-3xl p-10 card-hover reveal-left stagger-3">
+                    <h4 class="text-xl font-semibold text-deep-pink mb-6" data-lang="faq-acne-question">Kalau jerawatan harus stop skincare?</h4>
+                    <p class="text-gray-600 mb-6" data-lang="faq-acne-answer">Jangan stop total! Yang perlu dilakukan:</p>
+                    <ul class="text-gray-600 space-y-2">
+                        <li class="hover:text-deep-pink transition-colors cursor-pointer transform hover:translateX-2" data-lang="faq-acne-basic">• Tetap cuci muka, moisturizer, sunscreen</li>
+                        <li class="hover:text-deep-pink transition-colors cursor-pointer transform hover:translateX-2" data-lang="faq-acne-stop">• Hentikan produk aktif yang bikin iritasi</li>
+                        <li class="hover:text-deep-pink transition-colors cursor-pointer transform hover:translateX-2" data-lang="faq-acne-doctor">• Konsultasi ke dokter kulit jika parah</li>
+                        <li class="hover:text-deep-pink transition-colors cursor-pointer transform hover:translateX-2" data-lang="faq-acne-patience">• Sabar, jerawat butuh waktu 6-8 minggu sembuh</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-white rounded-3xl p-10 card-hover reveal-right stagger-4">
+                    <h4 class="text-xl font-semibold text-deep-pink mb-6" data-lang="faq-budget-question">Berapa budget skincare remaja per bulan?</h4>
+                    <p class="text-gray-600 mb-6" data-lang="faq-budget-answer">Budget ideal untuk basic skincare:</p>
+                    <ul class="text-gray-600 space-y-2">
+                        <li class="hover:text-green-600 transition-colors cursor-pointer transform hover:translateX-2" data-lang="faq-budget-minimal">• <strong>Minimal:</strong> Rp 100-150k (basic 3 step)</li>
+                        <li class="hover:text-blue-600 transition-colors cursor-pointer transform hover:translateX-2" data-lang="faq-budget-ideal">• <strong>Ideal:</strong> Rp 200-300k (plus serum/treatment)</li>
+                        <li class="hover:text-purple-600 transition-colors cursor-pointer transform hover:translateX-2" data-lang="faq-budget-max">• <strong>Maksimal:</strong> Rp 500k (produk premium)</li>
+                        <li class="hover:text-deep-pink transition-colors cursor-pointer transform hover:translateX-2" data-lang="faq-budget-tips">• <strong>Tips:</strong> Beli saat promo & sharing dengan teman</li>
+                    </ul>
+                    <p class="text-gray-600 text-sm mt-4 italic bg-green-50 p-3 rounded-lg" data-lang="faq-budget-note">Ingat: mahal ≠ lebih baik untuk kulitmu!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section id="blog" class="py-24 animated-bg-5 scroll-element">
+        <!-- Floating cartoon elements -->
+        <div class="cartoon-float-1" style="top: 10%; left: 6%;">📌</div>
+        <div class="cartoon-float-3" style="top: 20%; right: 9%;">📚</div>
+        <div class="cartoon-float-2" style="bottom: 20%; left: 12%;">✍️</div>
+        <div class="cartoon-float-1" style="bottom: 35%; right: 7%;">📖</div>
+        <div class="cartoon-float-3" style="top: 55%; left: 3%;">💻</div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-20">
+                <h3 class="text-5xl font-bold text-gray-800 mb-6 reveal" data-lang="blog-title">📌 Blog / Artikel Edukasi</h3>
+                <p class="text-gray-600 text-xl reveal" data-lang="blog-subtitle">Artikel ringan tapi mendidik untuk remaja masa kini</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-10">
+                <article class="bg-soft-pink rounded-3xl overflow-hidden card-hover reveal-left stagger-1 transform transition-all duration-500 hover:shadow-2xl cursor-pointer" onclick="openArticle('https://lifestyle.kompas.com/read/2025/02/11/232830920/5-kesalahan-skincare-yang-sering-dilakukan-remaja-salah-satunya-tidak?utm_source=Various&utm_medium=Referral&utm_campaign=AIML_Widget_Desktop')">
+                    <div class="p-10">
+                        <div class="text-6xl mb-6 bounce-in">😱</div>
+                        <h4 class="text-2xl font-semibold text-gray-800 mb-4 leading-tight" data-lang="blog-article-1-title">5 Kesalahan Skincare yang Sering Dilakuin Remaja</h4>
+                        <p class="text-gray-600 mb-6 leading-relaxed" data-lang="blog-article-1-desc">Over-cleansing, skip sunscreen, campur banyak produk aktif... Yuk, cek kesalahan yang mungkin kamu lakukan dan cara memperbaikinya!</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-gray-500" data-lang="blog-article-1-stats">5 min read • 2.1k views</span>
+                            <span class="text-deep-pink font-semibold text-sm">Baca Artikel →</span>
+                        </div>
+                    </div>
+                </article>
+                
+                <article class="bg-soft-blue rounded-3xl overflow-hidden card-hover reveal stagger-2 transform transition-all duration-500 hover:shadow-2xl cursor-pointer" onclick="openArticle('https://cnfstore.com/blog/post/skincare-viral-tiktok?srsltid=AfmBOoqFDItnR_GfpWS4Abgg3BsCUS6QxFgHP5ztEBSlMG_6ZK3PEuJ-')">
+                    <div class="p-10">
+                        <div class="text-6xl mb-6 bounce-in">🔬</div>
+                        <h4 class="text-2xl font-semibold text-gray-800 mb-4 leading-tight" data-lang="blog-article-2-title">Tren Skincare TikTok: Mana yang Aman?</h4>
+                        <p class="text-gray-600 mb-6 leading-relaxed" data-lang="blog-article-2-desc">Slugging, skin cycling, glass skin... Kupas tuntas tren viral dari sisi medis dan keamanan untuk remaja. Jangan asal ikut trend!</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-gray-500" data-lang="blog-article-2-stats">7 min read • 3.5k views</span>
+                            <span class="text-deep-blue font-semibold text-sm">Baca Artikel →</span>
+                        </div>
+                    </div>
+                </article>
+                
+                <article class="bg-cream rounded-3xl overflow-hidden card-hover reveal-right stagger-3 transform transition-all duration-500 hover:shadow-2xl cursor-pointer" onclick="openArticle('https://cewekbanget.grid.id/read/062666667/5-cara-hemat-pengeluaran-buat-beli-skincare-remaja-wajib-tahu')">
+                    <div class="p-10">
+                        <div class="text-6xl mb-6 bounce-in">💰</div>
+                        <h4 class="text-2xl font-semibold text-gray-800 mb-4 leading-tight" data-lang="blog-article-3-title">Tips Hemat Skincare Buat Anak Sekolah</h4>
+                        <p class="text-gray-600 mb-6 leading-relaxed" data-lang="blog-article-3-desc">Skincare berkualitas dengan budget terbatas? Bisa banget! Simak tips jitu menghemat tanpa mengorbankan kualitas kulit.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-gray-500" data-lang="blog-article-3-stats">4 min read • 1.8k views</span>
+                            <span class="text-gray-800 font-semibold text-sm">Baca Artikel →</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            
+            <div class="text-center mt-16 reveal-scale">
+                <button class="bg-deep-pink hover:bg-pink-600 text-white font-semibold py-4 px-10 rounded-full text-lg transition-all hover:scale-110 pulse-glow" data-lang="blog-view-all">
+                    Lihat Semua Artikel 📚
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section id="quiz" class="py-24 animated-bg-1 scroll-element">
+        <!-- Floating cartoon elements -->
+        <div class="cartoon-float-2" style="top: 12%; left: 10%;">💬</div>
+        <div class="cartoon-float-1" style="top: 25%; right: 8%;">🔍</div>
+        <div class="cartoon-float-3" style="bottom: 20%; left: 6%;">🧠</div>
+        <div class="cartoon-float-2" style="bottom: 35%; right: 12%;">🚀</div>
+        <div class="cartoon-float-1" style="top: 60%; left: 4%;">🎉</div>
+        
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-20">
+                <h3 class="text-5xl font-bold text-gray-800 mb-6 reveal" data-lang="quiz-title">💬 Quiz Interaktif</h3>
+                <p class="text-gray-600 text-xl reveal" data-lang="quiz-subtitle">Tes pengetahuan skincare dan kenali jenis kulitmu!</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-10">
+                <div class="bg-white rounded-3xl p-10 card-hover text-center reveal-left">
+                    <div class="text-7xl mb-6 bounce-in">🔍</div>
+                    <h4 class="text-2xl font-semibold text-gray-800 mb-6" data-lang="quiz-skin-type-title">Tes Jenis Kulitmu</h4>
+                    <p class="text-gray-600 mb-8" data-lang="quiz-skin-type-desc">Jawab 10 pertanyaan sederhana untuk mengetahui jenis kulitmu dan rekomendasi produk yang tepat!</p>
+                    <button onclick="startSkinTypeQuiz()" class="bg-deep-pink hover:bg-pink-600 text-white font-semibold py-4 px-8 rounded-full transition-all hover:scale-110 pulse-glow" data-lang="quiz-skin-type-btn">
+                        Mulai Quiz 🚀
+                    </button>
+                </div>
+                
+                <div class="bg-white rounded-3xl p-10 card-hover text-center reveal-right">
+                    <div class="text-7xl mb-6 bounce-in">🧠</div>
+                    <h4 class="text-2xl font-semibold text-gray-800 mb-6" data-lang="quiz-knowledge-title">Quiz Pengetahuan Skincare</h4>
+                    <p class="text-gray-600 mb-8" data-lang="quiz-knowledge-desc">Seberapa paham kamu tentang skincare? Tes pengetahuanmu dan pelajari hal baru!</p>
+                    <button onclick="startKnowledgeQuiz()" class="bg-deep-blue hover:bg-blue-600 text-white font-semibold py-4 px-8 rounded-full transition-all hover:scale-110 pulse-glow" data-lang="quiz-knowledge-btn">
+                        Mulai Quiz 📚
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Quiz Container -->
+            <div id="quiz-container" class="hidden mt-16 bg-white rounded-3xl p-10 bounce-in">
+                <div id="quiz-content">
+                    <!-- Quiz questions will be inserted here -->
+                </div>
+            </div>
+            
+            <!-- Quiz Result -->
+            <div id="quiz-result" class="hidden mt-16 bg-white rounded-3xl p-10 text-center bounce-in">
+                <div class="text-7xl mb-6">🎉</div>
+                <h4 class="text-3xl font-bold text-gray-800 mb-6">Hasil Quiz Kamu:</h4>
+                <div id="result-content">
+                    <!-- Result will be inserted here -->
+                </div>
+                <button onclick="restartQuiz()" class="mt-8 bg-deep-pink hover:bg-pink-600 text-white font-semibold py-4 px-8 rounded-full transition-all hover:scale-110">
+                    Ulangi Quiz
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="py-24 bg-deep-pink scroll-element">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h3 class="text-4xl font-bold text-white mb-6 reveal" data-lang="newsletter-title">💌 Newsletter CTRL+Glow</h3>
+            <p class="text-pink-100 text-xl mb-10 reveal" data-lang="newsletter-subtitle">Dapatkan tips skincare mingguan, review produk terbaru, dan promo khusus langsung di email kamu!</p>
+            <div class="flex flex-col sm:flex-row gap-6 max-w-lg mx-auto reveal-scale">
+                <input type="email" data-lang="newsletter-placeholder" placeholder="Email kamu..." class="flex-1 px-6 py-4 rounded-full border-0 focus:ring-4 focus:ring-pink-300 focus:outline-none transition-all text-lg">
+                <button class="bg-white text-deep-pink font-semibold px-8 py-4 rounded-full hover:bg-gray-100 transition-all hover:scale-110 text-lg" data-lang="newsletter-btn">
+                    Berlangganan ✨
+                </button>
+            </div>
+            <p class="text-pink-200 mt-6 reveal" data-lang="newsletter-note">*Gratis dan bisa berhenti berlangganan kapan saja</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-10">
+                <div class="reveal">
+                    <h5 class="text-2xl font-semibold mb-6 ctrl-glow">⌨️ CTRL+Glow</h5>
+                    <p class="text-gray-300 mb-6" data-lang="footer-description">Platform edukasi skincare modern untuk remaja Indonesia yang ingin tampil percaya diri dengan kulit sehat.</p>
+                    <div class="flex space-x-4">
+                        <button class="bg-pink-500 hover:bg-pink-400 p-3 rounded-full transition-all hover:scale-125">📱</button>
+                        <button class="bg-blue-500 hover:bg-blue-400 p-3 rounded-full transition-all hover:scale-125">💬</button>
+                        <button class="bg-green-500 hover:bg-green-400 p-3 rounded-full transition-all hover:scale-125">📧</button>
+                    </div>
+                </div>
+                
+                <div class="reveal-left">
+                    <h6 class="font-semibold mb-6 text-lg" data-lang="footer-education">Edukasi</h6>
+                    <ul class="space-y-3 text-gray-300">
+                        <li><a href="#" class="hover:text-white transition-colors hover:scale-105 inline-block" data-lang="footer-skin-types">Jenis Kulit</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors hover:scale-105 inline-block" data-lang="footer-basic-skincare">Basic Skincare</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors hover:scale-105 inline-block" data-lang="footer-ingredients">Bahan Aktif</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors hover:scale-105 inline-block" data-lang="footer-teen-tips">Tips Remaja</a></li>
+                    </ul>
+                </div>
+                
+                <div class="reveal">
+                    <h6 class="font-semibold mb-6 text-lg" data-lang="footer-tools">Tools</h6>
+                    <ul class="space-y-3 text-gray-300">
+                        <li><a href="#" class="hover:text-white transition-colors hover:scale-105 inline-block" data-lang="footer-skin-quiz">Quiz Jenis Kulit</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors hover:scale-105 inline-block" data-lang="footer-product-rec">Rekomendasi Produk</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors hover:scale-105 inline-block" data-lang="footer-routine">Skincare Routine</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors hover:scale-105 inline-block" data-lang="footer-calculator">Budget Calculator</a></li>
+                    </ul>
+                </div>
+                
+                <div class="reveal-right">
+                    <h6 class="font-semibold mb-6 text-lg" data-lang="footer-support">Support</h6>
+                    <ul class="space-y-3 text-gray-300">
+                        <li><a href="#" class="hover:text-white transition-colors hover:scale-105 inline-block" data-lang="footer-faq">FAQ</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors hover:scale-105 inline-block" data-lang="footer-contact">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors hover:scale-105 inline-block" data-lang="footer-privacy">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors hover:scale-105 inline-block" data-lang="footer-feedback">Feedback</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-12 pt-8 text-center text-gray-300 reveal">
+                <p class="text-lg" data-lang="footer-copyright">&copy; 2024 CTRL+Glow. Semua hak dilindungi. Dibuat dengan 💕 untuk remaja Indonesia yang ingin glowing!</p>
+                <p class="text-sm mt-3" data-lang="footer-disclaimer">Konsultasikan dengan dokter kulit untuk masalah kulit serius. Website ini hanya untuk edukasi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling function
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        }
+
+        // Advanced scroll animations
+        let lastScrollTop = 0;
+        let ticking = false;
+
+        function updateScrollAnimations() {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            const scrollDirection = scrollTop > lastScrollTop ? 'down' : 'up';
+            const windowHeight = window.innerHeight;
+
+            // Hide/show navigation based on scroll direction
+            const navbar = document.getElementById('navbar');
+            if (scrollDirection === 'down' && scrollTop > 100) {
+                navbar.classList.add('nav-hidden');
+                navbar.classList.remove('nav-visible');
+            } else {
+                navbar.classList.remove('nav-hidden');
+                navbar.classList.add('nav-visible');
+            }
+
+            // Animate floating elements
+            const floatingElements = document.querySelectorAll('.floating-element');
+            floatingElements.forEach(element => {
+                if (scrollTop > 300) {
+                    element.classList.add('hidden-scroll');
+                } else {
+                    element.classList.remove('hidden-scroll');
+                }
+            });
+
+            // Scroll-based section animations
+            const scrollElements = document.querySelectorAll('.scroll-element');
+            scrollElements.forEach(element => {
+                const rect = element.getBoundingClientRect();
+                const elementTop = rect.top;
+                const elementHeight = rect.height;
+                
+                // Calculate visibility percentage
+                const visiblePercentage = Math.max(0, Math.min(1, 
+                    (windowHeight - elementTop) / (windowHeight + elementHeight)
+                ));
+
+                if (visiblePercentage < 0.3) {
+                    // Element is mostly out of view - apply fade out effects
+                    if (Math.random() > 0.5) {
+                        element.classList.add('fade-out');
+                    } else if (Math.random() > 0.5) {
+                        element.classList.add('slide-left');
+                    } else if (Math.random() > 0.5) {
+                        element.classList.add('slide-right');
+                    } else {
+                        element.classList.add('scale-down');
+                    }
+                } else {
+                    // Element is in view - remove all effects
+                    element.classList.remove('fade-out', 'slide-left', 'slide-right', 'scale-down');
+                }
+            });
+
+            lastScrollTop = scrollTop;
+            ticking = false;
+        }
+
+        function requestScrollUpdate() {
+            if (!ticking) {
+                requestAnimationFrame(updateScrollAnimations);
+                ticking = true;
+            }
+        }
+
+        window.addEventListener('scroll', requestScrollUpdate);
+
+        // Intersection Observer for reveal animations
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        });
+
+        // Observe all reveal elements
+        document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale').forEach(el => {
+            revealObserver.observe(el);
+        });
+
+        // Quiz functionality
+        const skinTypeQuestions = [
+            {
+                question: "Bagaimana kondisi kulitmu 2-3 jam setelah cuci muka?",
+                options: [
+                    { text: "Berminyak di seluruh wajah", value: "oily" },
+                    { text: "Terasa kering dan kencang", value: "dry" },
+                    { text: "Berminyak di T-zone, normal di pipi", value: "combination" },
+                    { text: "Terasa nyaman dan seimbang", value: "normal" }
+                ]
+            },
+            {
+                question: "Seberapa sering kamu mengalami jerawat?",
+                options: [
+                    { text: "Sering, terutama di T-zone", value: "oily" },
+                    { text: "Jarang, tapi kulit sering iritasi", value: "dry" },
+                    { text: "Kadang-kadang di dahi dan hidung", value: "combination" },
+                    { text: "Sesekali, tidak terlalu bermasalah", value: "normal" }
+                ]
+            },
+            {
+                question: "Bagaimana reaksi kulitmu terhadap produk baru?",
+                options: [
+                    { text: "Biasanya aman, tapi bisa bikin lebih berminyak", value: "oily" },
+                    { text: "Mudah iritasi dan kemerahan", value: "dry" },
+                    { text: "Tergantung area wajah", value: "combination" },
+                    { text: "Jarang ada masalah", value: "normal" }
+                ]
+            },
+            {
+                question: "Bagaimana kondisi pori-pori di wajahmu?",
+                options: [
+                    { text: "Besar dan terlihat jelas", value: "oily" },
+                    { text: "Kecil dan hampir tidak terlihat", value: "dry" },
+                    { text: "Besar di T-zone, kecil di pipi", value: "combination" },
+                    { text: "Normal, tidak terlalu mencolok", value: "normal" }
+                ]
+            },
+            {
+                question: "Seberapa sering kamu perlu touch-up makeup?",
+                options: [
+                    { text: "Sering, karena makeup mudah luntur", value: "oily" },
+                    { text: "Jarang, tapi makeup terlihat patchy", value: "dry" },
+                    { text: "Hanya di area T-zone", value: "combination" },
+                    { text: "Sesekali, makeup tahan lama", value: "normal" }
+                ]
+            }
+        ];
+
+        const knowledgeQuestions = [
+            {
+                question: "Kapan waktu terbaik menggunakan sunscreen?",
+                options: [
+                    { text: "Hanya saat keluar rumah", value: "wrong" },
+                    { text: "Setiap hari, 15-30 menit sebelum keluar", value: "correct" },
+                    { text: "Hanya saat cuaca panas", value: "wrong" },
+                    { text: "Tidak perlu kalau di dalam ruangan", value: "wrong" }
+                ]
+            },
+            {
+                question: "Berapa kali sebaiknya cuci muka dalam sehari?",
+                options: [
+                    { text: "1 kali saja", value: "wrong" },
+                    { text: "2 kali (pagi dan malam)", value: "correct" },
+                    { text: "3-4 kali", value: "wrong" },
+                    { text: "Setiap kali berkeringat", value: "wrong" }
+                ]
+            },
+            {
+                question: "Apa yang harus dilakukan saat jerawat meradang?",
+                options: [
+                    { text: "Dipencet supaya cepat kempes", value: "wrong" },
+                    { text: "Kompres es dan gunakan spot treatment", value: "correct" },
+                    { text: "Scrub keras supaya bersih", value: "wrong" },
+                    { text: "Hindari semua produk skincare", value: "wrong" }
+                ]
+            },
+            {
+                question: "Urutan skincare yang benar adalah:",
+                options: [
+                    { text: "Moisturizer → Cleanser → Sunscreen", value: "wrong" },
+                    { text: "Cleanser → Moisturizer → Sunscreen", value: "correct" },
+                    { text: "Sunscreen → Cleanser → Moisturizer", value: "wrong" },
+                    { text: "Serum → Cleanser → Moisturizer", value: "wrong" }
+                ]
+            },
+            {
+                question: "Bahan aktif yang aman untuk remaja adalah:",
+                options: [
+                    { text: "Retinol 1%", value: "wrong" },
+                    { text: "Niacinamide 10%", value: "correct" },
+                    { text: "AHA 30%", value: "wrong" },
+                    { text: "Hydroquinone 4%", value: "wrong" }
+                ]
+            }
+        ];
+
+        let currentQuiz = [];
+        let currentQuestion = 0;
+        let quizAnswers = [];
+
+        function startSkinTypeQuiz() {
+            currentQuiz = skinTypeQuestions;
+            currentQuestion = 0;
+            quizAnswers = [];
+            showQuizContainer();
+            displayQuestion();
+        }
+
+        function startKnowledgeQuiz() {
+            currentQuiz = knowledgeQuestions;
+            currentQuestion = 0;
+            quizAnswers = [];
+            showQuizContainer();
+            displayQuestion();
+        }
+
+        function showQuizContainer() {
+            document.getElementById('quiz-container').classList.remove('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-container').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function displayQuestion() {
+            const quizContent = document.getElementById('quiz-content');
+            const question = currentQuiz[currentQuestion];
+            
+            quizContent.innerHTML = `
+                <div class="mb-8">
+                    <div class="flex justify-between items-center mb-6">
+                        <h4 class="text-2xl font-semibold text-gray-800">Pertanyaan ${currentQuestion + 1} dari ${currentQuiz.length}</h4>
+                        <div class="bg-gray-200 rounded-full h-4 w-40">
+                            <div class="progress-bar h-4 rounded-full transition-all duration-500" style="width: ${((currentQuestion + 1) / currentQuiz.length) * 100}%"></div>
+                        </div>
+                    </div>
+                    <p class="text-xl text-gray-700 mb-8">${question.question}</p>
+                    <div class="space-y-4">
+                        ${question.options.map((option, index) => `
+                            <button onclick="selectAnswer('${option.value}')" class="quiz-option w-full text-left p-6 bg-gray-50 rounded-2xl hover:bg-gradient-to-r hover:from-soft-pink hover:to-soft-blue transition-all border-2 border-transparent hover:border-deep-pink transform hover:scale-105 text-lg">
+                                ${String.fromCharCode(65 + index)}. ${option.text}
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectAnswer(value) {
+            quizAnswers.push(value);
+            
+            // Add selection animation
+            const selectedButton = event.target;
+            selectedButton.classList.add('bg-deep-pink', 'text-white');
+            
+            setTimeout(() => {
+                if (currentQuestion < currentQuiz.length - 1) {
+                    currentQuestion++;
+                    displayQuestion();
+                } else {
+                    showQuizResult();
+                }
+            }, 800);
+        }
+
+        function showQuizResult() {
+            const quizContainer = document.getElementById('quiz-container');
+            const quizResult = document.getElementById('quiz-result');
+            const resultContent = document.getElementById('result-content');
+            
+            // Analyze answers for skin type quiz
+            if (currentQuiz === skinTypeQuestions) {
+                const skinTypeCounts = {};
+                quizAnswers.forEach(answer => {
+                    skinTypeCounts[answer] = (skinTypeCounts[answer] || 0) + 1;
+                });
+                
+                const dominantType = Object.keys(skinTypeCounts).reduce((a, b) => 
+                    skinTypeCounts[a] > skinTypeCounts[b] ? a : b
+                );
+                
+                let result = '';
+                switch(dominantType) {
+                    case 'oily':
+                        result = `
+                            <div class="bg-soft-pink p-8 rounded-2xl">
+                                <h5 class="text-3xl font-bold text-deep-pink mb-4">Kulit Berminyak 🛢️</h5>
+                                <p class="text-gray-600 mb-6 text-lg">Kulitmu memproduksi sebum berlebih, terutama di T-zone. Fokus pada pembersihan yang gentle dan kontrol minyak.</p>
+                                <div class="text-left">
+                                    <p class="font-semibold mb-4 text-lg">Rekomendasi Produk:</p>
+                                    <ul class="text-gray-600 space-y-3">
+                                        <li class="hover:text-deep-pink transition-colors cursor-pointer">• <strong>Cleanser:</strong> Gel cleanser dengan salicylic acid</li>
+                                        <li class="hover:text-deep-pink transition-colors cursor-pointer">• <strong>Toner:</strong> Niacinamide untuk kontrol minyak</li>
+                                        <li class="hover:text-deep-pink transition-colors cursor-pointer">• <strong>Moisturizer:</strong> Oil-free, water-based</li>
+                                        <li class="hover:text-deep-pink transition-colors cursor-pointer">• <strong>Sunscreen:</strong> Non-comedogenic, gel formula</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        `;
+                        break;
+                    case 'dry':
+                        result = `
+                            <div class="bg-soft-blue p-8 rounded-2xl">
+                                <h5 class="text-3xl font-bold text-deep-blue mb-4">Kulit Kering 🏜️</h5>
+                                <p class="text-gray-600 mb-6 text-lg">Kulitmu kekurangan kelembaban dan minyak alami. Fokus pada hidrasi intensif dan perlindungan skin barrier.</p>
+                                <div class="text-left">
+                                    <p class="font-semibold mb-4 text-lg">Rekomendasi Produk:</p>
+                                    <ul class="text-gray-600 space-y-3">
+                                        <li class="hover:text-deep-blue transition-colors cursor-pointer">• <strong>Cleanser:</strong> Cream cleanser yang lembut</li>
+                                        <li class="hover:text-deep-blue transition-colors cursor-pointer">• <strong>Toner:</strong> Hydrating dengan hyaluronic acid</li>
+                                        <li class="hover:text-deep-blue transition-colors cursor-pointer">• <strong>Moisturizer:</strong> Rich cream dengan ceramide</li>
+                                        <li class="hover:text-deep-blue transition-colors cursor-pointer">• <strong>Sunscreen:</strong> Moisturizing sunscreen SPF 30+</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        `;
+                        break;
+                    case 'combination':
+                        result = `
+                            <div class="bg-cream p-8 rounded-2xl">
+                                <h5 class="text-3xl font-bold text-gray-800 mb-4">Kulit Kombinasi 🎭</h5>
+                                <p class="text-gray-600 mb-6 text-lg">Kulitmu berminyak di T-zone tapi normal/kering di area lain. Butuh perawatan yang seimbang untuk kedua area.</p>
+                                <div class="text-left">
+                                    <p class="font-semibold mb-4 text-lg">Rekomendasi Produk:</p>
+                                    <ul class="text-gray-600 space-y-3">
+                                        <li class="hover:text-gray-800 transition-colors cursor-pointer">• <strong>Cleanser:</strong> Gentle foaming cleanser</li>
+                                        <li class="hover:text-gray-800 transition-colors cursor-pointer">• <strong>Toner:</strong> Balancing toner</li>
+                                        <li class="hover:text-gray-800 transition-colors cursor-pointer">• <strong>Moisturizer:</strong> Gel untuk T-zone, cream untuk pipi</li>
+                                        <li class="hover:text-gray-800 transition-colors cursor-pointer">• <strong>Sunscreen:</strong> Lightweight, broad spectrum</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        `;
+                        break;
+                    default:
+                        result = `
+                            <div class="bg-soft-pink p-8 rounded-2xl">
+                                <h5 class="text-3xl font-bold text-deep-pink mb-4">Kulit Normal 😊</h5>
+                                <p class="text-gray-600 mb-6 text-lg">Selamat! Kulitmu seimbang dan tidak bermasalah. Fokus pada maintenance dan perlindungan dari faktor eksternal.</p>
+                                <div class="text-left">
+                                    <p class="font-semibold mb-4 text-lg">Rekomendasi Produk:</p>
+                                    <ul class="text-gray-600 space-y-3">
+                                        <li class="hover:text-deep-pink transition-colors cursor-pointer">• <strong>Cleanser:</strong> Gentle daily cleanser</li>
+                                        <li class="hover:text-deep-pink transition-colors cursor-pointer">• <strong>Toner:</strong> Hydrating atau balancing</li>
+                                        <li class="hover:text-deep-pink transition-colors cursor-pointer">• <strong>Moisturizer:</strong> Sesuai kebutuhan musim</li>
+                                        <li class="hover:text-deep-pink transition-colors cursor-pointer">• <strong>Sunscreen:</strong> SPF 30+ setiap hari</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        `;
+                }
+                resultContent.innerHTML = result;
+            } else {
+                // Knowledge quiz result
+                const correctAnswers = quizAnswers.filter(answer => answer === 'correct').length;
+                const percentage = Math.round((correctAnswers / currentQuiz.length) * 100);
+                
+                let resultMessage = '';
+                let resultColor = '';
+                
+                if (percentage >= 80) {
+                    resultMessage = 'Excellent! Kamu sudah paham banget tentang skincare! 🌟';
+                    resultColor = 'bg-green-50 text-green-700';
+                } else if (percentage >= 60) {
+                    resultMessage = 'Good job! Pengetahuan skincare kamu cukup baik, terus belajar ya! 👍';
+                    resultColor = 'bg-blue-50 text-blue-700';
+                } else if (percentage >= 40) {
+                    resultMessage = 'Not bad! Masih ada yang perlu dipelajari, semangat! 💪';
+                    resultColor = 'bg-yellow-50 text-yellow-700';
+                } else {
+                    resultMessage = 'Keep learning! Yuk eksplorasi lebih banyak konten edukasi kami! 📚';
+                    resultColor = 'bg-red-50 text-red-700';
+                }
+                
+                resultContent.innerHTML = `
+                    <div class="bg-soft-blue p-8 rounded-2xl">
+                        <h5 class="text-3xl font-bold text-deep-blue mb-4">Skor: ${correctAnswers}/${currentQuiz.length} (${percentage}%)</h5>
+                        <div class="w-full bg-gray-200 rounded-full h-6 mb-6">
+                            <div class="progress-bar h-6 rounded-full transition-all duration-1000" style="width: ${percentage}%"></div>
+                        </div>
+                        <div class="p-6 rounded-xl ${resultColor}">
+                            <p class="font-medium text-lg">${resultMessage}</p>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            quizContainer.classList.add('hidden');
+            quizResult.classList.remove('hidden');
+            quizResult.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function restartQuiz() {
+            document.getElementById('quiz-container').classList.add('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+            currentQuestion = 0;
+            quizAnswers = [];
+        }
+
+        // Add ripple effect to buttons
+        document.addEventListener('click', function(e) {
+            if (e.target.tagName === 'BUTTON') {
+                const button = e.target;
+                const ripple = document.createElement('span');
+                const rect = button.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                ripple.classList.add('ripple');
+                
+                button.style.position = 'relative';
+                button.style.overflow = 'hidden';
+                button.appendChild(ripple);
+                
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Mobile menu functionality
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const closeIcon = document.getElementById('close-icon');
+
+        mobileMenuButton.addEventListener('click', function() {
+            mobileMenu.classList.toggle('hidden');
+            menuIcon.classList.toggle('hidden');
+            closeIcon.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.mobile-menu-link').forEach(link => {
+            link.addEventListener('click', function() {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+            });
+        });
+
+        // Shopping cart functionality
+        let cart = JSON.parse(localStorage.getItem('skincareCart')) || [];
+        let wishlist = JSON.parse(localStorage.getItem('skincareWishlist')) || [];
+
+        // Product database with Tokopedia links
+        const productDatabase = {
+            'Cetaphil Gentle Cleanser': {
+                price: 85000,
+                image: '🧴',
+                description: 'Gentle cleanser untuk kulit sensitif',
+                tokopediaUrl: 'https://tk.tokopedia.com/ZSAm71xH9/'
+            },
+            'Wardah Simple Fresh Gel': {
+                price: 25000,
+                image: '🧴',
+                description: 'Face wash gel untuk kulit berminyak',
+                tokopediaUrl: 'https://tk.tokopedia.com/ZSAm7yut2/'
+            },
+            'Emina Bright Stuff': {
+                price: 18000,
+                image: '💧',
+                description: 'Moisturizer ringan dengan SPF 15',
+                tokopediaUrl: 'https://tk.tokopedia.com/ZSAmvNhcU/'
+            },
+            'Hada Labo Gokujyun': {
+                price: 35000,
+                image: '💧',
+                description: 'Moisturizer dengan hyaluronic acid',
+                tokopediaUrl: 'https://tk.tokopedia.com/ZSAmvr4Fv/'
+            },
+            'Biore Aqua Rich': {
+                price: 45000,
+                image: '☀️',
+                description: 'Sunscreen SPF 50+ ringan',
+                tokopediaUrl: 'https://tk.tokopedia.com/ZSAmvu3FM/'
+            },
+            'Wardah UV Shield': {
+                price: 35000,
+                image: '☀️',
+                description: 'Sunscreen SPF 30 brand lokal',
+                tokopediaUrl: 'https://tk.tokopedia.com/ZSAmvuhwu/'
+            },
+            'The Ordinary Niacinamide': {
+                price: 95000,
+                image: '🎯',
+                description: 'Serum niacinamide 10% + zinc',
+                tokopediaUrl: 'https://tk.tokopedia.com/ZSAmvGKGE/'
+            },
+            'Erha Acne Care Gel': {
+                price: 28000,
+                image: '🎯',
+                description: 'Spot treatment anti jerawat',
+                tokopediaUrl: 'https://tk.tokopedia.com/ZSAmv36Wu/'
+            }
+        };
+
+        function buyProduct(productName) {
+            const product = productDatabase[productName];
+            if (!product) return;
+
+            // Add to cart
+            const existingItem = cart.find(item => item.name === productName);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    name: productName,
+                    price: product.price,
+                    image: product.image,
+                    description: product.description,
+                    quantity: 1,
+                    tokopediaUrl: product.tokopediaUrl
+                });
+            }
+
+            // Save to localStorage
+            localStorage.setItem('skincareCart', JSON.stringify(cart));
+            updateCartDisplay();
+
+            // Show notification with buy option
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-20 right-4 bg-white border-2 border-green-500 text-gray-800 px-6 py-4 rounded-2xl shadow-2xl z-50 transform translate-x-full transition-all duration-500 bounce-in max-w-sm';
+            notification.innerHTML = `
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center">
+                        <span class="text-2xl mr-3">${product.image}</span>
+                        <div>
+                            <p class="font-semibold text-green-600">Ditambahkan ke keranjang!</p>
+                            <p class="text-sm text-gray-600">${productName}</p>
+                            <p class="text-xs text-gray-500">Rp ${product.price.toLocaleString('id-ID')}</p>
+                        </div>
+                    </div>
+                    <button onclick="buyNowFromNotification('${productName}')" class="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded-full text-xs font-semibold transition-all hover:scale-105 ml-3">
+                        Beli Sekarang
+                    </button>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Animate in
+            setTimeout(() => {
+                notification.classList.remove('translate-x-full');
+            }, 100);
+            
+            // Animate out and remove
+            setTimeout(() => {
+                notification.classList.add('translate-x-full');
+                setTimeout(() => {
+                    if (document.body.contains(notification)) {
+                        document.body.removeChild(notification);
+                    }
+                }, 500);
+            }, 5000);
+        }
+
+        function buyNowFromNotification(productName) {
+            const product = productDatabase[productName];
+            if (product && product.tokopediaUrl) {
+                // Open Tokopedia link in new tab
+                window.open(product.tokopediaUrl, '_blank');
+                
+                // Remove notification
+                const notifications = document.querySelectorAll('.fixed.top-20.right-4');
+                notifications.forEach(notification => {
+                    notification.classList.add('translate-x-full');
+                    setTimeout(() => {
+                        if (document.body.contains(notification)) {
+                            document.body.removeChild(notification);
+                        }
+                    }, 500);
+                });
+            }
+        }
+
+        function addToWishlist(productName) {
+            const product = productDatabase[productName];
+            if (!product) return;
+
+            // Check if already in wishlist
+            const existingItem = wishlist.find(item => item.name === productName);
+            if (existingItem) {
+                // Show already in wishlist notification
+                showNotification('💖', 'Sudah ada di wishlist!', productName, 'bg-yellow-500');
+                return;
+            }
+
+            // Add to wishlist
+            wishlist.push({
+                name: productName,
+                price: product.price,
+                image: product.image,
+                description: product.description,
+                tokopediaUrl: product.tokopediaUrl
+            });
+
+            // Save to localStorage
+            localStorage.setItem('skincareWishlist', JSON.stringify(wishlist));
+            updateWishlistDisplay();
+
+            // Show notification
+            showNotification('💖', 'Ditambahkan ke wishlist!', productName, 'bg-pink-500');
+        }
+
+        function showNotification(icon, title, productName, bgColor) {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-20 right-4 ${bgColor} text-white px-6 py-4 rounded-2xl shadow-2xl z-50 transform translate-x-full transition-all duration-500 bounce-in`;
+            notification.innerHTML = `
+                <div class="flex items-center">
+                    <span class="text-2xl mr-3">${icon}</span>
+                    <div>
+                        <p class="font-semibold">${title}</p>
+                        <p class="text-sm opacity-90">${productName}</p>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Animate in
+            setTimeout(() => {
+                notification.classList.remove('translate-x-full');
+            }, 100);
+            
+            // Animate out and remove
+            setTimeout(() => {
+                notification.classList.add('translate-x-full');
+                setTimeout(() => {
+                    if (document.body.contains(notification)) {
+                        document.body.removeChild(notification);
+                    }
+                }, 500);
+            }, 3000);
+        }
+
+        function updateCartDisplay() {
+            // Update cart count in navigation if exists
+            const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
+            const cartBadge = document.getElementById('cart-badge');
+            if (cartBadge) {
+                cartBadge.textContent = cartCount;
+                cartBadge.style.display = cartCount > 0 ? 'block' : 'none';
+            }
+        }
+
+        function updateWishlistDisplay() {
+            // Update wishlist count in navigation if exists
+            const wishlistBadge = document.getElementById('wishlist-badge');
+            if (wishlistBadge) {
+                wishlistBadge.textContent = wishlist.length;
+                wishlistBadge.style.display = wishlist.length > 0 ? 'block' : 'none';
+            }
+        }
+
+        function showCart() {
+            if (cart.length === 0) {
+                showNotification('🛒', 'Keranjang masih kosong!', 'Yuk belanja produk skincare', 'bg-gray-500');
+                return;
+            }
+
+            const cartModal = document.createElement('div');
+            cartModal.className = 'fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4';
+            cartModal.innerHTML = `
+                <div class="bg-white rounded-3xl p-8 max-w-2xl w-full max-h-96 overflow-y-auto">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-2xl font-bold text-gray-800">🛒 Keranjang Belanja</h3>
+                        <button onclick="closeModal()" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+                    </div>
+                    <div class="space-y-4">
+                        ${cart.map(item => `
+                            <div class="flex items-center justify-between bg-gray-50 p-4 rounded-2xl">
+                                <div class="flex items-center">
+                                    <span class="text-3xl mr-4">${item.image}</span>
+                                    <div>
+                                        <p class="font-semibold text-gray-800">${item.name}</p>
+                                        <p class="text-sm text-gray-600">${item.description}</p>
+                                        <p class="text-sm font-semibold text-green-600">Rp ${item.price.toLocaleString('id-ID')} x ${item.quantity}</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <button onclick="changeQuantity('${item.name}', -1)" class="bg-red-500 hover:bg-red-600 text-white w-8 h-8 rounded-full text-sm font-bold">-</button>
+                                    <span class="mx-2 font-semibold">${item.quantity}</span>
+                                    <button onclick="changeQuantity('${item.name}', 1)" class="bg-green-500 hover:bg-green-600 text-white w-8 h-8 rounded-full text-sm font-bold">+</button>
+                                    <button onclick="buyNowFromCart('${item.name}')" class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded-full text-xs font-semibold ml-2">Beli</button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-gray-200">
+                        <div class="flex justify-between items-center">
+                            <p class="text-xl font-bold text-gray-800">Total: Rp ${cart.reduce((total, item) => total + (item.price * item.quantity), 0).toLocaleString('id-ID')}</p>
+                            <button onclick="checkoutAll()" class="bg-deep-pink hover:bg-pink-600 text-white px-6 py-3 rounded-full font-semibold transition-all hover:scale-105">
+                                Checkout Semua 🚀
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.body.appendChild(cartModal);
+            cartModal.addEventListener('click', function(e) {
+                if (e.target === cartModal) {
+                    closeModal();
+                }
+            });
+        }
+
+        function changeQuantity(productName, change) {
+            const item = cart.find(item => item.name === productName);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    cart = cart.filter(cartItem => cartItem.name !== productName);
+                }
+                localStorage.setItem('skincareCart', JSON.stringify(cart));
+                updateCartDisplay();
+                
+                // Refresh cart modal
+                closeModal();
+                setTimeout(() => showCart(), 100);
+            }
+        }
+
+        function buyNowFromCart(productName) {
+            const product = productDatabase[productName];
+            if (product && product.tokopediaUrl) {
+                window.open(product.tokopediaUrl, '_blank');
+            }
+        }
+
+        function checkoutAll() {
+            // Open Tokopedia link for checkout
+            window.open('https://tk.tokopedia.com/ZSAm71xH9/', '_blank');
+            closeModal();
+        }
+
+        function closeModal() {
+            const modals = document.querySelectorAll('.fixed.inset-0.bg-black.bg-opacity-50');
+            modals.forEach(modal => {
+                document.body.removeChild(modal);
+            });
+        }
+
+        function showWishlist() {
+            if (wishlist.length === 0) {
+                showNotification('💖', 'Wishlist masih kosong!', 'Yuk tambahkan produk favorit', 'bg-gray-500');
+                return;
+            }
+
+            const wishlistModal = document.createElement('div');
+            wishlistModal.className = 'fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4';
+            wishlistModal.innerHTML = `
+                <div class="bg-white rounded-3xl p-8 max-w-2xl w-full max-h-96 overflow-y-auto">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-2xl font-bold text-gray-800">💖 Wishlist Kamu</h3>
+                        <button onclick="closeModal()" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+                    </div>
+                    <div class="space-y-4">
+                        ${wishlist.map(item => `
+                            <div class="flex items-center justify-between bg-gray-50 p-4 rounded-2xl">
+                                <div class="flex items-center">
+                                    <span class="text-3xl mr-4">${item.image}</span>
+                                    <div>
+                                        <p class="font-semibold text-gray-800">${item.name}</p>
+                                        <p class="text-sm text-gray-600">${item.description}</p>
+                                        <p class="text-sm font-semibold text-green-600">Rp ${item.price.toLocaleString('id-ID')}</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <button onclick="moveToCart('${item.name}')" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-full text-sm font-semibold transition-all hover:scale-105">
+                                        + Keranjang
+                                    </button>
+                                    <button onclick="buyNowFromWishlist('${item.name}')" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-full text-sm font-semibold transition-all hover:scale-105">
+                                        Beli Sekarang
+                                    </button>
+                                    <button onclick="removeFromWishlist('${item.name}')" class="bg-red-500 hover:bg-red-600 text-white w-8 h-8 rounded-full text-sm font-bold">×</button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+
+            document.body.appendChild(wishlistModal);
+            wishlistModal.addEventListener('click', function(e) {
+                if (e.target === wishlistModal) {
+                    closeModal();
+                }
+            });
+        }
+
+        function moveToCart(productName) {
+            // Add to cart
+            buyProduct(productName);
+            
+            // Remove from wishlist
+            wishlist = wishlist.filter(item => item.name !== productName);
+            localStorage.setItem('skincareWishlist', JSON.stringify(wishlist));
+            updateWishlistDisplay();
+            
+            // Refresh wishlist modal
+            closeModal();
+            setTimeout(() => showWishlist(), 100);
+        }
+
+        function buyNowFromWishlist(productName) {
+            const product = productDatabase[productName];
+            if (product && product.tokopediaUrl) {
+                window.open(product.tokopediaUrl, '_blank');
+            }
+        }
+
+        function removeFromWishlist(productName) {
+            wishlist = wishlist.filter(item => item.name !== productName);
+            localStorage.setItem('skincareWishlist', JSON.stringify(wishlist));
+            updateWishlistDisplay();
+            
+            // Refresh wishlist modal
+            closeModal();
+            if (wishlist.length > 0) {
+                setTimeout(() => showWishlist(), 100);
+            }
+        }
+
+        // Language functionality
+        const translations = {
+            id: {
+                // Navigation
+                'nav-home': 'Beranda',
+                'nav-education': 'Edukasi',
+                'nav-products': 'Produk',
+                'nav-tips': 'Tips',
+                'nav-blog': 'Blog',
+                'nav-quiz': 'Kuis',
+                'nav-cart': 'Keranjang',
+                'nav-wishlist': 'Favorit',
+                'language': 'Bahasa:',
+                
+                // Hero Section
+                'hero-title': 'Edukasi Skincare Remaja',
+                'hero-subtitle': 'Yuk, kenali kulitmu sebelum pilih skincare! 💕',
+                'hero-description': 'Platform edukasi skincare modern untuk remaja Indonesia. Pelajari cara merawat kulit dengan aman, tepat, dan sesuai budget dengan pendekatan yang menyenangkan dan mudah dipahami!',
+                'btn-start-learning': 'Mulai Belajar 📚',
+                'btn-skin-test': 'Tes Jenis Kulit 🔍',
+                
+                // Education Section
+                'education-title': '📚 Edukasi Skincare Dasar',
+                'education-subtitle': 'Pelajari dasar-dasar skincare yang aman untuk remaja',
+                'skin-types-title': 'Kenali Jenis Kulit',
+                'skin-oily': '• Berminyak: Produksi sebum berlebih, pori besar',
+                'skin-dry': '• Kering: Kurang kelembaban, terasa kencang',
+                'skin-combination': '• Kombinasi: Berminyak di T-zone, normal di pipi',
+                'skin-sensitive': '• Sensitif: Mudah iritasi & kemerahan',
+                'skin-normal': '• Normal: Seimbang & tidak bermasalah',
+                'basic-steps-title': 'Basic Skincare Steps',
+                'step-cleanse': 'Cuci muka (pagi & malam)',
+                'step-moisturize': 'Moisturizer (setelah cuci muka)',
+                'step-sunscreen': 'Sunscreen (setiap pagi)',
+                'consistency-note': '*Konsistensi lebih penting dari banyaknya produk!',
+                'myths-facts-title': 'Mitos vs Fakta',
+                'myth-label': '❌ Mitos:',
+                'fact-label': '✅ Fakta:',
+                'myth-1': '"Jerawat karena kulit kotor"',
+                'fact-1': '"Jerawat karena hormon & genetik"',
+                'myth-2': '"Makin mahal = makin bagus"',
+                'safe-ingredients-title': 'Bahan Aman Remaja',
+                'ingredient-niacinamide': '• Niacinamide: Kontrol minyak & pori',
+                'ingredient-hyaluronic': '• Hyaluronic Acid: Hidrasi intensif',
+                'ingredient-aloe': '• Aloe Vera: Menenangkan kulit',
+                'ingredient-ceramide': '• Ceramide: Perkuat skin barrier',
+                'ingredient-salicylic': '• Salicylic Acid: BHA ringan anti jerawat',
+                'avoid-ingredients-title': 'Bahan yang Dihindari',
+                'avoid-retinol': '• Retinol dosis tinggi: Terlalu keras untuk remaja',
+                'avoid-peeling': '• Peeling keras: Bisa iritasi & over-exfoliate',
+                'avoid-mercury': '• Merkuri: Berbahaya & ilegal',
+                'avoid-hydroquinone': '• Hidroquinon berlebihan: Efek samping jangka panjang',
+                'healthy-lifestyle-title': 'Gaya Hidup Sehat',
+                'lifestyle-sleep': '• Tidur 7-8 jam setiap malam',
+                'lifestyle-water': '• Minum air putih 8 gelas/hari',
+                'lifestyle-nutrition': '• Konsumsi buah & sayur segar',
+                'lifestyle-exercise': '• Olahraga teratur 3x seminggu',
+                'lifestyle-stress': '• Kelola stress dengan baik',
+                
+                // Products Section
+                'products-title': '🌟 Rekomendasi Produk',
+                'products-subtitle': 'Produk terjangkau & aman untuk remaja dengan ulasan lengkap',
+                'product-facewash-title': 'Face Wash',
+                'product-moisturizer-title': 'Moisturizer',
+                'product-sunscreen-title': 'Sunscreen',
+                'product-spot-treatment-title': 'Spot Treatment',
+                
+                // Tips Section
+                'tips-title': '🧴 Tips Perawatan Kulit Remaja',
+                'tips-subtitle': 'Panduan praktis untuk skincare sehari-hari yang efektif',
+                'tips-safe-try-title': '🧪 Cara Aman Coba Produk Baru',
+                'tips-patch-test-title': 'Patch Test Dulu',
+                'tips-patch-test-desc': 'Oles sedikit di belakang telinga atau pergelangan tangan, tunggu 24-48 jam untuk melihat reaksi alergi',
+                'tips-gradual-title': 'Mulai Bertahap',
+                'tips-gradual-desc': 'Gunakan 2-3x seminggu dulu, baru tingkatkan frekuensi jika kulit sudah terbiasa',
+                'tips-one-by-one-title': 'Satu per Satu',
+                'tips-one-by-one-desc': 'Jangan coba beberapa produk baru bersamaan, biar tau mana yang cocok atau bikin masalah',
+                'tips-menstruation-title': '🩸 Perawatan Saat Haid',
+                'tips-sensitive-title': 'Kulit Lebih Sensitif',
+                'tips-sensitive-desc': 'Hindari produk dengan bahan aktif keras, fokus pada pelembab dan produk menenangkan',
+                'tips-hydration-title': 'Hidrasi Extra',
+                'tips-hydration-desc': 'Gunakan sheet mask atau sleeping mask untuk memberikan kelembaban ekstra',
+                'tips-stress-title': 'Kelola Stress',
+                'tips-stress-desc': 'Meditasi, yoga, atau olahraga ringan untuk mengurangi stress yang mempengaruhi kulit',
+                'tips-acne-treatment-title': '🚫 Cara Menangani Jerawat Tanpa "Dipecahin"',
+                'tips-ice-compress-title': 'Kompres Es',
+                'tips-ice-compress-desc': 'Bungkus es batu dengan kain bersih, kompres jerawat 5-10 menit untuk kurangi peradangan',
+                'tips-spot-treatment-title': 'Spot Treatment',
+                'tips-spot-treatment-desc': 'Gunakan produk khusus jerawat dengan salicylic acid atau benzoyl peroxide',
+                'tips-dont-touch-title': 'Jangan Disentuh',
+                'tips-dont-touch-desc': 'Hindari menyentuh, memencet, atau mengorek jerawat karena bisa bikin infeksi',
+                'tips-pimple-patch-title': 'Pimple Patch',
+                'tips-pimple-patch-desc': 'Gunakan hydrocolloid patch untuk menyerap nanah dan melindungi dari bakteri',
+                
+                // FAQ Section
+                'faq-title': '❓ FAQ / Tanya Jawab',
+                'faq-subtitle': 'Pertanyaan yang sering ditanyakan remaja tentang skincare',
+                'faq-serum-question': 'Bolehkah remaja pakai serum?',
+                'faq-serum-answer': 'Boleh banget! Tapi pilih serum dengan bahan ringan seperti:',
+                'faq-serum-niacinamide': '• Niacinamide untuk kontrol minyak',
+                'faq-serum-hyaluronic': '• Hyaluronic acid untuk hidrasi',
+                'faq-serum-vitamin': '• Vitamin C untuk antioksidan',
+                'faq-serum-aloe': '• Aloe vera untuk menenangkan',
+                'faq-serum-warning': 'Hindari retinol atau AHA/BHA konsentrasi tinggi ya!',
+                'faq-sunscreen-question': 'Kenapa sunscreen penting walau di rumah?',
+                'faq-sunscreen-answer': 'Karena sinar UV bisa masuk melalui:',
+                'faq-sunscreen-window': '• Jendela kaca (UVA tetap tembus)',
+                'faq-sunscreen-screen': '• Layar gadget (blue light)',
+                'faq-sunscreen-led': '• Lampu LED di rumah',
+                'faq-sunscreen-reflection': '• Refleksi dari permukaan sekitar',
+                'faq-sunscreen-habit': 'Plus, bikin kebiasaan pakai sunscreen jadi otomatis!',
+                'faq-acne-question': 'Kalau jerawatan harus stop skincare?',
+                'faq-acne-answer': 'Jangan stop total! Yang perlu dilakukan:',
+                'faq-acne-basic': '• Tetap cuci muka, moisturizer, sunscreen',
+                'faq-acne-stop': '• Hentikan produk aktif yang bikin iritasi',
+                'faq-acne-doctor': '• Konsultasi ke dokter kulit jika parah',
+                'faq-acne-patience': '• Sabar, jerawat butuh waktu 6-8 minggu sembuh',
+                'faq-budget-question': 'Berapa budget skincare remaja per bulan?',
+                'faq-budget-answer': 'Budget ideal untuk basic skincare:',
+                'faq-budget-minimal': '• Minimal: Rp 100-150k (basic 3 step)',
+                'faq-budget-ideal': '• Ideal: Rp 200-300k (plus serum/treatment)',
+                'faq-budget-max': '• Maksimal: Rp 500k (produk premium)',
+                'faq-budget-tips': '• Tips: Beli saat promo & sharing dengan teman',
+                'faq-budget-note': 'Ingat: mahal ≠ lebih baik untuk kulitmu!',
+                
+                // Blog Section
+                'blog-title': '📌 Blog / Artikel Edukasi',
+                'blog-subtitle': 'Artikel ringan tapi mendidik untuk remaja masa kini',
+                'blog-article-1-title': '5 Kesalahan Skincare yang Sering Dilakuin Remaja',
+                'blog-article-1-desc': 'Over-cleansing, skip sunscreen, campur banyak produk aktif... Yuk, cek kesalahan yang mungkin kamu lakukan dan cara memperbaikinya!',
+                'blog-article-1-stats': '5 min read • 2.1k views',
+                'blog-article-2-title': 'Tren Skincare TikTok: Mana yang Aman?',
+                'blog-article-2-desc': 'Slugging, skin cycling, glass skin... Kupas tuntas tren viral dari sisi medis dan keamanan untuk remaja. Jangan asal ikut trend!',
+                'blog-article-2-stats': '7 min read • 3.5k views',
+                'blog-article-3-title': 'Tips Hemat Skincare Buat Anak Sekolah',
+                'blog-article-3-desc': 'Skincare berkualitas dengan budget terbatas? Bisa banget! Simak tips jitu menghemat tanpa mengorbankan kualitas kulit.',
+                'blog-article-3-stats': '4 min read • 1.8k views',
+                'blog-view-all': 'Lihat Semua Artikel 📚',
+                
+                // Quiz Section
+                'quiz-title': '💬 Kuis Interaktif',
+                'quiz-subtitle': 'Tes pengetahuan skincare dan kenali jenis kulitmu!',
+                'quiz-skin-type-title': 'Tes Jenis Kulitmu',
+                'quiz-skin-type-desc': 'Jawab 10 pertanyaan sederhana untuk mengetahui jenis kulitmu dan rekomendasi produk yang tepat!',
+                'quiz-skin-type-btn': 'Mulai Quiz 🚀',
+                'quiz-knowledge-title': 'Quiz Pengetahuan Skincare',
+                'quiz-knowledge-desc': 'Seberapa paham kamu tentang skincare? Tes pengetahuanmu dan pelajari hal baru!',
+                'quiz-knowledge-btn': 'Mulai Quiz 📚',
+                
+                // Newsletter
+                'newsletter-title': '💌 Newsletter CTRL+Glow',
+                'newsletter-subtitle': 'Dapatkan tips skincare mingguan, ulasan produk terbaru, dan promo khusus langsung di email kamu!',
+                'newsletter-placeholder': 'Email kamu...',
+                'newsletter-btn': 'Berlangganan ✨',
+                'newsletter-note': '*Gratis dan bisa berhenti berlangganan kapan saja',
+                
+                // Footer
+                'footer-description': 'Platform edukasi skincare modern untuk remaja Indonesia yang ingin tampil percaya diri dengan kulit sehat.',
+                'footer-education': 'Edukasi',
+                'footer-skin-types': 'Jenis Kulit',
+                'footer-basic-skincare': 'Basic Skincare',
+                'footer-ingredients': 'Bahan Aktif',
+                'footer-teen-tips': 'Tips Remaja',
+                'footer-tools': 'Tools',
+                'footer-skin-quiz': 'Quiz Jenis Kulit',
+                'footer-product-rec': 'Rekomendasi Produk',
+                'footer-routine': 'Skincare Routine',
+                'footer-calculator': 'Budget Calculator',
+                'footer-support': 'Support',
+                'footer-faq': 'FAQ',
+                'footer-contact': 'Contact Us',
+                'footer-privacy': 'Privacy Policy',
+                'footer-feedback': 'Feedback',
+                'footer-copyright': '© 2024 CTRL+Glow. Semua hak dilindungi. Dibuat dengan 💕 untuk remaja Indonesia yang ingin glowing!',
+                'footer-disclaimer': 'Konsultasikan dengan dokter kulit untuk masalah kulit serius. Website ini hanya untuk edukasi.'
+            },
+            en: {
+                // Navigation
+                'nav-home': 'Home',
+                'nav-education': 'Education',
+                'nav-products': 'Products',
+                'nav-tips': 'Tips',
+                'nav-blog': 'Blog',
+                'nav-quiz': 'Quiz',
+                'nav-cart': 'Cart',
+                'nav-wishlist': 'Wishlist',
+                'language': 'Language:',
+                
+                // Hero Section
+                'hero-title': 'Teen Skincare Education',
+                'hero-subtitle': 'Know your skin before choosing skincare! 💕',
+                'hero-description': 'Modern skincare education platform for Indonesian teens. Learn how to care for your skin safely, properly, and budget-friendly with a fun and easy-to-understand approach!',
+                'btn-start-learning': 'Start Learning 📚',
+                'btn-skin-test': 'Skin Type Test 🔍',
+                
+                // Education Section
+                'education-title': '📚 Basic Skincare Education',
+                'education-subtitle': 'Learn safe skincare basics for teenagers',
+                'skin-types-title': 'Know Your Skin Type',
+                'skin-oily': '• Oily: Excess sebum production, large pores',
+                'skin-dry': '• Dry: Lacks moisture, feels tight',
+                'skin-combination': '• Combination: Oily T-zone, normal cheeks',
+                'skin-sensitive': '• Sensitive: Easily irritated & red',
+                'skin-normal': '• Normal: Balanced & problem-free',
+                'basic-steps-title': 'Basic Skincare Steps',
+                'step-cleanse': 'Face wash (morning & night)',
+                'step-moisturize': 'Moisturizer (after cleansing)',
+                'step-sunscreen': 'Sunscreen (every morning)',
+                'consistency-note': '*Consistency is more important than many products!',
+                'myths-facts-title': 'Myths vs Facts',
+                'myth-label': '❌ Myth:',
+                'fact-label': '✅ Fact:',
+                'myth-1': '"Acne is caused by dirty skin"',
+                'fact-1': '"Acne is caused by hormones & genetics"',
+                'myth-2': '"More expensive = better"',
+                'safe-ingredients-title': 'Safe Ingredients for Teens',
+                'ingredient-niacinamide': '• Niacinamide: Oil & pore control',
+                'ingredient-hyaluronic': '• Hyaluronic Acid: Intensive hydration',
+                'ingredient-aloe': '• Aloe Vera: Soothing skin',
+                'ingredient-ceramide': '• Ceramide: Strengthen skin barrier',
+                'ingredient-salicylic': '• Salicylic Acid: Gentle BHA anti-acne',
+                'avoid-ingredients-title': 'Ingredients to Avoid',
+                'avoid-retinol': '• High-dose retinol: Too harsh for teens',
+                'avoid-peeling': '• Harsh peeling: Can irritate & over-exfoliate',
+                'avoid-mercury': '• Mercury: Dangerous & illegal',
+                'avoid-hydroquinone': '• Excessive hydroquinone: Long-term side effects',
+                'healthy-lifestyle-title': 'Healthy Lifestyle',
+                'lifestyle-sleep': '• Sleep 7-8 hours every night',
+                'lifestyle-water': '• Drink 8 glasses of water/day',
+                'lifestyle-nutrition': '• Consume fresh fruits & vegetables',
+                'lifestyle-exercise': '• Regular exercise 3x a week',
+                'lifestyle-stress': '• Manage stress well',
+                
+                // Products Section
+                'products-title': '🌟 Product Recommendations',
+                'products-subtitle': 'Affordable & safe products for teens with complete reviews',
+                'product-facewash-title': 'Face Wash',
+                'product-moisturizer-title': 'Moisturizer',
+                'product-sunscreen-title': 'Sunscreen',
+                'product-spot-treatment-title': 'Spot Treatment',
+                
+                // Tips Section
+                'tips-title': '🧴 Teen Skincare Tips',
+                'tips-subtitle': 'Practical guide for effective daily skincare',
+                'tips-safe-try-title': '🧪 Safe Ways to Try New Products',
+                'tips-patch-test-title': 'Patch Test First',
+                'tips-patch-test-desc': 'Apply a small amount behind your ear or on your wrist, wait 24-48 hours to check for allergic reactions',
+                'tips-gradual-title': 'Start Gradually',
+                'tips-gradual-desc': 'Use 2-3 times a week first, then increase frequency once your skin gets used to it',
+                'tips-one-by-one-title': 'One at a Time',
+                'tips-one-by-one-desc': "Don't try multiple new products at once, so you know which one works or causes problems",
+                'tips-menstruation-title': '🩸 Skincare During Menstruation',
+                'tips-sensitive-title': 'More Sensitive Skin',
+                'tips-sensitive-desc': 'Avoid products with harsh active ingredients, focus on moisturizers and soothing products',
+                'tips-hydration-title': 'Extra Hydration',
+                'tips-hydration-desc': 'Use sheet masks or sleeping masks to provide extra moisture',
+                'tips-stress-title': 'Manage Stress',
+                'tips-stress-desc': 'Meditation, yoga, or light exercise to reduce stress that affects your skin',
+                'tips-acne-treatment-title': '🚫 How to Handle Acne Without "Popping"',
+                'tips-ice-compress-title': 'Ice Compress',
+                'tips-ice-compress-desc': 'Wrap ice cubes in a clean cloth, compress acne for 5-10 minutes to reduce inflammation',
+                'tips-spot-treatment-title': 'Spot Treatment',
+                'tips-spot-treatment-desc': 'Use acne-specific products with salicylic acid or benzoyl peroxide',
+                'tips-dont-touch-title': "Don't Touch",
+                'tips-dont-touch-desc': 'Avoid touching, squeezing, or picking at acne as it can cause infection',
+                'tips-pimple-patch-title': 'Pimple Patch',
+                'tips-pimple-patch-desc': 'Use hydrocolloid patches to absorb pus and protect from bacteria',
+                
+                // FAQ Section
+                'faq-title': '❓ FAQ / Q&A',
+                'faq-subtitle': 'Frequently asked questions by teens about skincare',
+                'faq-serum-question': 'Can teens use serums?',
+                'faq-serum-answer': 'Absolutely! But choose serums with gentle ingredients like:',
+                'faq-serum-niacinamide': '• Niacinamide for oil control',
+                'faq-serum-hyaluronic': '• Hyaluronic acid for hydration',
+                'faq-serum-vitamin': '• Vitamin C for antioxidants',
+                'faq-serum-aloe': '• Aloe vera for soothing',
+                'faq-serum-warning': 'Avoid retinol or high concentration AHA/BHA!',
+                'faq-sunscreen-question': 'Why is sunscreen important even at home?',
+                'faq-sunscreen-answer': 'Because UV rays can enter through:',
+                'faq-sunscreen-window': '• Glass windows (UVA still penetrates)',
+                'faq-sunscreen-screen': '• Device screens (blue light)',
+                'faq-sunscreen-led': '• LED lights at home',
+                'faq-sunscreen-reflection': '• Reflections from surrounding surfaces',
+                'faq-sunscreen-habit': 'Plus, it makes using sunscreen automatic!',
+                'faq-acne-question': 'Should I stop skincare when breaking out?',
+                'faq-acne-answer': "Don't stop completely! What you need to do:",
+                'faq-acne-basic': '• Keep cleansing, moisturizer, sunscreen',
+                'faq-acne-stop': '• Stop active products that cause irritation',
+                'faq-acne-doctor': '• Consult dermatologist if severe',
+                'faq-acne-patience': '• Be patient, acne takes 6-8 weeks to heal',
+                'faq-budget-question': 'How much should teens budget for skincare monthly?',
+                'faq-budget-answer': 'Ideal budget for basic skincare:',
+                'faq-budget-minimal': '• Minimal: $7-10 (basic 3 steps)',
+                'faq-budget-ideal': '• Ideal: $13-20 (plus serum/treatment)',
+                'faq-budget-max': '• Maximum: $33 (premium products)',
+                'faq-budget-tips': '• Tips: Buy during sales & share with friends',
+                'faq-budget-note': 'Remember: expensive ≠ better for your skin!',
+                
+                // Blog Section
+                'blog-title': '📌 Blog / Educational Articles',
+                'blog-subtitle': 'Light but educational articles for modern teens',
+                'blog-article-1-title': '5 Common Teen Skincare Mistakes',
+                'blog-article-1-desc': 'Over-cleansing, skipping sunscreen, mixing too many actives... Check mistakes you might be making and how to fix them!',
+                'blog-article-1-stats': '5 min read • 2.1k views',
+                'blog-article-2-title': 'TikTok Skincare Trends: Which Are Safe?',
+                'blog-article-2-desc': 'Slugging, skin cycling, glass skin... Breaking down viral trends from medical and safety perspectives for teens. Don\'t just follow trends!',
+                'blog-article-2-stats': '7 min read • 3.5k views',
+                'blog-article-3-title': 'Budget Skincare Tips for Students',
+                'blog-article-3-desc': 'Quality skincare on a limited budget? Absolutely possible! Check out smart tips to save without sacrificing skin quality.',
+                'blog-article-3-stats': '4 min read • 1.8k views',
+                'blog-view-all': 'View All Articles 📚',
+                
+                // Quiz Section
+                'quiz-title': '💬 Interactive Quiz',
+                'quiz-subtitle': 'Test your skincare knowledge and discover your skin type!',
+                'quiz-skin-type-title': 'Test Your Skin Type',
+                'quiz-skin-type-desc': 'Answer 10 simple questions to know your skin type and get the right product recommendations!',
+                'quiz-skin-type-btn': 'Start Quiz 🚀',
+                'quiz-knowledge-title': 'Skincare Knowledge Quiz',
+                'quiz-knowledge-desc': 'How well do you understand skincare? Test your knowledge and learn something new!',
+                'quiz-knowledge-btn': 'Start Quiz 📚',
+                
+                // Newsletter
+                'newsletter-title': '💌 CTRL+Glow Newsletter',
+                'newsletter-subtitle': 'Get weekly skincare tips, latest product reviews, and exclusive promos directly to your email!',
+                'newsletter-placeholder': 'Your email...',
+                'newsletter-btn': 'Subscribe ✨',
+                'newsletter-note': '*Free and you can unsubscribe anytime',
+                
+                // Footer
+                'footer-description': 'Modern skincare education platform for Indonesian teens who want to appear confident with healthy skin.',
+                'footer-education': 'Education',
+                'footer-skin-types': 'Skin Types',
+                'footer-basic-skincare': 'Basic Skincare',
+                'footer-ingredients': 'Active Ingredients',
+                'footer-teen-tips': 'Teen Tips',
+                'footer-tools': 'Tools',
+                'footer-skin-quiz': 'Skin Type Quiz',
+                'footer-product-rec': 'Product Recommendations',
+                'footer-routine': 'Skincare Routine',
+                'footer-calculator': 'Budget Calculator',
+                'footer-support': 'Support',
+                'footer-faq': 'FAQ',
+                'footer-contact': 'Contact Us',
+                'footer-privacy': 'Privacy Policy',
+                'footer-feedback': 'Feedback',
+                'footer-copyright': '© 2024 CTRL+Glow. All rights reserved. Made with 💕 for Indonesian teens who want to glow!',
+                'footer-disclaimer': 'Consult a dermatologist for serious skin problems. This website is for educational purposes only.'
+            }
+        };
+
+        let currentLanguage = localStorage.getItem('preferred-language') || 'id';
+
+        function toggleLanguageMenu() {
+            const menu = document.getElementById('language-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function changeLanguage(lang) {
+            currentLanguage = lang;
+            localStorage.setItem('preferred-language', lang);
+            
+            // Update current language display
+            document.getElementById('current-lang').textContent = lang.toUpperCase();
+            
+            // Update all elements with data-lang attributes
+            document.querySelectorAll('[data-lang]').forEach(element => {
+                const key = element.getAttribute('data-lang');
+                if (translations[lang] && translations[lang][key]) {
+                    if (element.tagName === 'INPUT') {
+                        element.placeholder = translations[lang][key];
+                    } else {
+                        element.textContent = translations[lang][key];
+                    }
+                }
+            });
+            
+            // Hide language menu
+            document.getElementById('language-menu').classList.add('hidden');
+            
+            // Show language change notification
+            const flag = lang === 'id' ? '🇮🇩' : '🇺🇸';
+            const langName = lang === 'id' ? 'Indonesia' : 'English';
+            showNotification(flag, `Language changed to ${langName}!`, 'Bahasa berubah ke ' + langName + '!', 'bg-blue-500');
+        }
+
+        // Close language menu when clicking outside
+        document.addEventListener('click', function(e) {
+            const languageMenu = document.getElementById('language-menu');
+            const languageButton = e.target.closest('[onclick="toggleLanguageMenu()"]');
+            
+            if (!languageButton && !languageMenu.contains(e.target)) {
+                languageMenu.classList.add('hidden');
+            }
+        });
+
+        // Function to open articles in new tab
+        function openArticle(url) {
+            window.open(url, '_blank');
+            
+            // Show notification
+            showNotification('📖', 'Artikel dibuka!', 'Selamat membaca di tab baru', 'bg-blue-500');
+        }
+
+        // Initialize animations on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Trigger initial scroll update
+            setTimeout(() => {
+                updateScrollAnimations();
+            }, 100);
+            
+            // Initialize cart and wishlist displays
+            updateCartDisplay();
+            updateWishlistDisplay();
+            
+            // Initialize language
+            changeLanguage(currentLanguage);
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9763c1667127f8de',t:'MTc1NjM4MzU1MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
